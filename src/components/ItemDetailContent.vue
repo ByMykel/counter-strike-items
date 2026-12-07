@@ -16,11 +16,7 @@
                 <img
                     :key="selected.id"
                     class="max-h-full max-w-full object-contain"
-                    :class="
-                        imageLoading
-                            ? 'opacity-0'
-                            : 'animate-[rise_.6s_cubic-bezier(.2,.7,.2,1)]'
-                    "
+                    :class="{ 'opacity-0': imageLoading }"
                     :src="selected.image"
                     :alt="selected.name"
                     @load="imageLoading = false"
