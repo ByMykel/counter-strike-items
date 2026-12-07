@@ -11,8 +11,16 @@ const router = createRouter({
     },
     routes: [
         {
+            // Items added by the latest game updates
             path: "/",
-            redirect: "/skins"
+            name: "home",
+            component: () => import("../views/UpdatesView.vue")
+        },
+        {
+            // Any earlier update in the register
+            path: "/updates/:manifest",
+            name: "update",
+            component: () => import("../views/UpdatesView.vue")
         },
         {
             // The old "All" page now only serves search across every item.

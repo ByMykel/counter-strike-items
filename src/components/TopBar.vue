@@ -203,6 +203,7 @@ watch(
 )
 
 const quickLinks = [
+    { name: "Latest", path: "/" },
     { name: "Skins", path: "/skins" },
     { name: "Stickers", path: "/stickers" },
     { name: "Cases", path: "/crates" },

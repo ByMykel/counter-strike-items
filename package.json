@@ -10,7 +10,8 @@
     "lint": "eslint --fix src",
     "prettier": "prettier src --check --write",
     "format": "npm run prettier && npm run lint",
-    "type-check": "vue-tsc --noEmit"
+    "type-check": "vue-tsc --noEmit",
+    "add-update": "node scripts/add-update.mjs"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
