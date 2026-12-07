@@ -1,31 +1,49 @@
 <template>
     <div>
         <input
+            v-if="options.length > STEP"
             v-model="search"
-            class="w-full h-full py-3 text-white rounded-md outline-none bg-black-300 border-2 border-black-300 focus:outline-none mb-4 sm:text-sm focus:ring-2 focus:ring-[#ff5e65] focus:border-transparent"
+            class="mb-2 w-full rounded-lg border-0 bg-card px-3 py-2 text-[13px] text-ink placeholder:text-mute focus:ring-1 focus:ring-ink"
             type="text"
-            placeholder="Search to filter..."
+            :placeholder="`Search ${options.length} options`"
         >
         <label
-            v-for="option in filteredOptions"
+            v-for="option in shown"
             :key="String(option.id)"
-            class="flex items-center gap-2 p-2 text-gray-300 rounded-md cursor-pointer hover:bg-black-300"
+            class="flex cursor-pointer items-center gap-2.5 rounded-md px-1 py-1.5 hover:bg-tint"
         >
             <input
                 type="checkbox"
-                class="w-4 h-4 text-[#ff5e65] border-gray-300 rounded focus:ring-[#ff5e65]"
+                class="size-4 rounded border-soft text-ink focus:ring-ink focus:ring-offset-0"
                 :value="String(option.id)"
                 :checked="isSelected(String(option.id))"
                 @change="toggleOption(String(option.id))"
             >
-            {{ option.name }}
+            <span class="truncate">{{ option.name }}</span>
         </label>
+        <p
+            v-if="!filteredOptions.length"
+            class="px-1 py-1.5 text-mute"
+        >
+            No matches
+        </p>
+        <button
+            v-if="remaining > 0"
+            type="button"
+            class="mt-1 px-1 py-1.5 text-mute hover:text-ink"
+            @click="count += STEP * 2"
+        >
+            Show {{ Math.min(STEP * 2, remaining) }} more
+            <span class="text-soft">· {{ remaining }} left</span>
+        </button>
     </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue"
+import { ref, computed, watch } from "vue"
 import { FilterOption } from "../types"
+
+const STEP = 8
 
 const props = defineProps<{
     options: FilterOption[]
@@ -35,24 +53,31 @@ const props = defineProps<{
 const emit = defineEmits(["update:values"])
 
 const search = ref("")
+const count = ref(STEP)
+watch(search, () => (count.value = STEP))
 
+// Selected options first, then the rest, narrowed by the search box.
 const filteredOptions = computed(() => {
-    return props.options.filter((option) => {
-        return option.name
-            .toLocaleLowerCase()
-            .includes(search.value.toLocaleLowerCase())
-    })
+    const q = search.value.toLocaleLowerCase()
+    const matches = props.options.filter((option) =>
+        option.name.toLocaleLowerCase().includes(q)
+    )
+    return [
+        ...matches.filter((o) => isSelected(String(o.id))),
+        ...matches.filter((o) => !isSelected(String(o.id)))
+    ]
 })
 
+const shown = computed(() => filteredOptions.value.slice(0, count.value))
+const remaining = computed(
+    () => filteredOptions.value.length - shown.value.length
+)
+
 const toggleOption = (id: string) => {
-    const selectedOptions = props.values
-    const index = selectedOptions.indexOf(id)
-    if (index === -1) {
-        selectedOptions.push(id)
-    } else {
-        selectedOptions.splice(index, 1)
-    }
-    emit("update:values", selectedOptions)
+    const selected = isSelected(id)
+        ? props.values.filter((v) => v !== id)
+        : [...props.values, id]
+    emit("update:values", selected)
 }
 
 const isSelected = (id: string) => {

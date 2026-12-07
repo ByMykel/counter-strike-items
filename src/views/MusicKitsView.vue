@@ -2,7 +2,7 @@
     <BaseItemListView
         :query="query"
         store-id="music-kits"
-        title="Music Kits - Counter-Strike items"
+        title="Music kits - Counter-Strike items"
     />
 </template>
 

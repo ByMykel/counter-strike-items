@@ -1,24 +1,34 @@
 <template>
-    <div class="flex flex-row flex-1">
+    <div>
         <ItemsList
             :items="view.items.value"
             :items-count="view.itemsCount.value"
             :loading="view.loading.value"
             :search="view.search.value"
+            :label="label"
+            :heading="heading"
             :has-filters="view.hasFilters.value"
             :has-selected-filters="view.hasSelectedFilters.value"
             :filters="view.filters.value"
             :filters-values="view.filtersValues.value"
             :is-video="isVideo"
-            :sort-by="view.sortBy.value"
-            @set-sort-by="view.setSortBy($event)"
+            :has-search="hasSearch"
             @set-query="view.setSearch($event)"
-            @select="view.selectItem"
             @open-filters="view.openFilters()"
             @remove-filter="view.removeFilter"
-        />
+        >
+            <template
+                v-if="$slots.heading"
+                #heading
+            >
+                <slot
+                    name="heading"
+                    :view="view"
+                />
+            </template>
+        </ItemsList>
         <FiltersPanel
-            v-if="view.showFilters.value"
+            :open="view.showFilters.value"
             :filters="view.filters.value"
             :filters-values="view.filtersValues.value"
             @set-filters="view.setFilters"
@@ -29,6 +39,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue"
 import ItemsList from "./ItemsList.vue"
 import FiltersPanel from "./FiltersPanel.vue"
 import { useItemListView } from "../composables/useItemListView"
@@ -49,14 +60,21 @@ interface Props {
     query: QueryFunction
     storeId: string
     title: string
+    label?: string
     filterTransform?: (filters: Filter[]) => Filter[]
     isVideo?: boolean
+    hasSearch?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
+    label: "",
     filterTransform: undefined,
-    isVideo: false
+    isVideo: false,
+    hasSearch: true
 })
+
+// "Stickers - Counter-Strike items" → "Stickers"
+const heading = computed(() => props.title.split(" - ")[0])
 
 const view = useItemListView({
     query: props.query,

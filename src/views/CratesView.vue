@@ -2,7 +2,7 @@
     <BaseItemListView
         :query="query"
         store-id="crates"
-        title="Crates - Counter-Strike items"
+        title="Cases &amp; capsules - Counter-Strike items"
     />
 </template>
 

@@ -12,7 +12,9 @@ export interface ItemDetail {
     skin_souvenir?: boolean
     image: string
     market_hash_name: string
-    price_history: { time: number; value: number | null; volume: number }[]
+    // name to search marketplaces with when there is no exact listing name
+    // (a skin as a whole, not one wear)
+    market_search?: string
     variants?: variant[]
     style?: Style
     related_collectibles?: Collectible[]

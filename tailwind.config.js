@@ -1,5 +1,4 @@
 const defaultTheme = require("tailwindcss/defaultTheme");
-const colors = require("tailwindcss/colors");
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -8,19 +7,28 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx,vue}"],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ["Inter var", ...defaultTheme.fontFamily.sans],
+      maxWidth: {
+        frame: "1320px",
       },
+      fontFamily: {
+        sans: ["Instrument Sans", ...defaultTheme.fontFamily.sans],
+      },
+      // Theme tokens; values live in src/style.css (light + .dark)
       colors: {
-        gray: colors.zinc,
-        black: {
-          500: "#090909",
-          450: "#101010",
-          400: "#121212",
-          300: "#212121",
-          200: "#535353",
-          100: "#b3b3b3",
+        page: "rgb(var(--page) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        body: "rgb(var(--body) / <alpha-value>)",
+        dim: "rgb(var(--dim) / <alpha-value>)",
+        mute: "rgb(var(--mute) / <alpha-value>)",
+        soft: "rgb(var(--soft) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        card: {
+          DEFAULT: "rgb(var(--card) / <alpha-value>)",
+          hover: "rgb(var(--card-hover) / <alpha-value>)",
         },
+        press: "rgb(var(--press) / <alpha-value>)",
+        tint: "rgb(var(--tint) / <alpha-value>)",
+        scrim: "rgb(var(--scrim) / <alpha-value>)",
       },
     },
   },

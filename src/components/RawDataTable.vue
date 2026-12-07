@@ -6,7 +6,7 @@
         target="_blank"
         rel="noopener"
         :title="stringVal"
-        class="inline-block max-w-[200px] truncate align-bottom text-[#ff5e65] underline"
+        class="inline-block max-w-[200px] truncate align-bottom text-ink underline decoration-soft underline-offset-2"
     >
         {{ shortUrl }}
     </a>
@@ -29,7 +29,7 @@
                     <th
                         v-for="col in columns"
                         :key="col"
-                        class="border border-black-200 px-2 py-1 font-semibold text-white bg-black-200/40 whitespace-nowrap"
+                        class="border border-line px-2 py-1 font-medium text-ink bg-tint whitespace-nowrap"
                     >
                         {{ col }}
                     </th>
@@ -43,7 +43,7 @@
                     <td
                         v-for="col in columns"
                         :key="col"
-                        class="border border-black-200 px-2 py-1 align-top"
+                        class="border border-line px-2 py-1 align-top"
                     >
                         <RawDataTable :value="row[col]" />
                     </td>
@@ -64,11 +64,11 @@
                     :key="index"
                 >
                     <td
-                        class="border border-black-200 px-2 py-1 font-mono text-white/60 w-8 align-top"
+                        class="border border-line px-2 py-1 font-mono text-mute w-8 align-top"
                     >
                         {{ index }}
                     </td>
-                    <td class="border border-black-200 px-2 py-1 align-top">
+                    <td class="border border-line px-2 py-1 align-top">
                         <RawDataTable :value="entry" />
                     </td>
                 </tr>
@@ -88,11 +88,11 @@
                     :key="key"
                 >
                     <td
-                        class="border border-black-200 px-2 py-1 font-semibold text-white align-top whitespace-nowrap"
+                        class="border border-line px-2 py-1 font-medium text-ink align-top whitespace-nowrap"
                     >
                         {{ key }}
                     </td>
-                    <td class="border border-black-200 px-2 py-1 align-top">
+                    <td class="border border-line px-2 py-1 align-top">
                         <RawDataTable :value="val" />
                     </td>
                 </tr>
@@ -162,9 +162,9 @@ const display = computed(() => {
 
 const valueClass = computed(() => {
     if (props.value === null || props.value === undefined)
-        return "text-white/30 italic"
-    if (typeof props.value === "boolean") return "text-purple-300"
-    if (typeof props.value === "number") return "text-amber-300"
-    return "text-black-100"
+        return "text-soft italic"
+    if (typeof props.value === "boolean") return "text-mute"
+    if (typeof props.value === "number") return "text-mute"
+    return "text-body"
 })
 </script>

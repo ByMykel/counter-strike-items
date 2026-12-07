@@ -3,72 +3,57 @@
 @tailwind utilities;
 
 @layer base {
+    :root {
+        color-scheme: light;
+        --page: 255 255 255;
+        --ink: 17 17 17;
+        --body: 85 85 85;
+        --dim: 119 119 119;
+        --mute: 138 138 138;
+        --soft: 180 180 180;
+        --line: 227 227 227;
+        --card: 244 244 244;
+        --card-hover: 239 239 239;
+        --press: 233 233 233;
+        --tint: 250 250 250;
+        --scrim: 17 17 17;
+    }
+
+    .dark {
+        color-scheme: dark;
+        --page: 24 24 26;
+        --ink: 237 237 237;
+        --body: 176 176 176;
+        --dim: 160 160 160;
+        --mute: 140 140 145;
+        --soft: 96 96 100;
+        --line: 50 50 54;
+        --card: 34 34 37;
+        --card-hover: 40 40 44;
+        --press: 50 50 54;
+        --tint: 29 29 32;
+        --scrim: 0 0 0;
+    }
+
+    /* Checked checkboxes are filled with --ink; in dark mode the forms
+       plugin's white tick would vanish on it. */
+    .dark [type="checkbox"]:checked {
+        background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='black' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    }
+
+    .dark [type="checkbox"]:not(:checked) {
+        background-color: transparent;
+    }
+
     body {
-        @apply overflow-hidden font-sans antialiased bg-black-400 no-scrollbar;
+        @apply font-sans antialiased bg-page text-ink text-[13px] leading-[1.4];
+        letter-spacing: -0.005em;
     }
 }
 
-@layer utilities {
-    /* Thin, subtle scrollbar for the sidebar nav */
-    .sidebar-scroll {
-        scrollbar-width: thin;
-        scrollbar-color: #2c2c2c transparent;
-    }
-
-    .sidebar-scroll::-webkit-scrollbar {
-        width: 4px;
-    }
-
-    .sidebar-scroll::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    .sidebar-scroll::-webkit-scrollbar-thumb {
-        background: #2c2c2c;
-        border-radius: 9999px;
-    }
-
-    .sidebar-scroll:hover::-webkit-scrollbar-thumb {
-        background: #3a3a3a;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-        display: none;
-    }
-
-    .no-scrollbar {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-    }
-
-    ::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-    }
-
-    /* Track */
-    ::-webkit-scrollbar-track {
-        background: #121212;
-    }
-
-    /* Handle */
-    ::-webkit-scrollbar-thumb {
-        -webkit-border-radius: 6px;
-        border-radius: 6px;
-        background: #535353;
-    }
-
-    ::-webkit-scrollbar-thumb:window-inactive {
-        background: #535353;
-    }
-
-    .items-grid {
-        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-        grid-template-rows: repeat(auto-fill, minmax(216px, 1fr));
-    }
-
-    .items-grid-small {
-        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-        grid-template-rows: repeat(auto-fill, minmax(190px, 1fr));
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
     }
 }

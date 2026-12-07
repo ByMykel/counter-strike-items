@@ -4,35 +4,24 @@ import { getOrBuild, BuiltCategory } from "../utils/processedCache"
 import { CSItem } from "../types"
 
 async function build(): Promise<BuiltCategory> {
+    // One entry per skin (grouped). Wear / StatTrak / Souvenir variants are
+    // shown in the detail view instead of as separate cards.
     const skinsRaw = await cachedGet<CSItem[]>(
         `https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json`
     )
-    const skins = skinsRaw.reduce<Record<string, CSItem>>((acc, item) => {
-        acc[item.id] = item
-        return acc
-    }, {})
-
-    const itemsRaw = await cachedGet<CSItem[]>(
-        `https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins_not_grouped.json`
-    )
-    const items = itemsRaw.map((item): CSItem => {
-        return {
-            ...item,
-            rare: [
-                "sfui_invpanel_filter_melee",
-                "sfui_invpanel_filter_gloves"
-            ].includes(item.category.id),
-            collections: skins[item.skin_id]?.collections ?? [],
-            crates: skins[item.skin_id]?.crates ?? []
-        }
-    })
+    const items = skinsRaw.map((item): CSItem => ({
+        ...item,
+        rare: [
+            "sfui_invpanel_filter_melee",
+            "sfui_invpanel_filter_gloves"
+        ].includes(item.category?.id)
+    }))
 
     const [
         crates,
         collections,
         rarity,
         pattern,
-        style,
         weapon,
         wear,
         category,
@@ -44,9 +33,8 @@ async function build(): Promise<BuiltCategory> {
         { type: "fromNestedProperty", property: "collections" },
         { type: "fromNestedSingleProperty", property: "rarity" },
         { type: "fromNestedSingleProperty", property: "pattern" },
-        { type: "fromNestedSingleProperty", property: "style" },
         { type: "fromNestedSingleProperty", property: "weapon" },
-        { type: "fromNestedSingleProperty", property: "wear" },
+        { type: "fromNestedProperty", property: "wears" },
         { type: "fromNestedSingleProperty", property: "category" },
         { type: "fromProperty", property: "paint_index" },
         { type: "fromProperty", property: "phase" },
@@ -56,12 +44,6 @@ async function build(): Promise<BuiltCategory> {
     return {
         items,
         filters: [
-            {
-                prop: "price_range",
-                name: "Price",
-                type: "price-range",
-                options: []
-            },
             {
                 prop: "crates",
                 name: "Crates",
@@ -87,18 +69,17 @@ async function build(): Promise<BuiltCategory> {
                 options: pattern
             },
             {
-                prop: "style",
-                name: "Finish Style",
-                type: "multi-select",
-                options: style
-            },
-            {
                 prop: "weapon",
                 name: "Weapon",
                 type: "multi-select",
                 options: weapon
             },
-            { prop: "wear", name: "Wear", type: "multi-select", options: wear },
+            {
+                prop: "wears",
+                name: "Wear",
+                type: "multi-select",
+                options: wear
+            },
             {
                 prop: "category",
                 name: "Category",
@@ -150,6 +131,11 @@ async function build(): Promise<BuiltCategory> {
 }
 
 export default class SkinService {
+    // Unfiltered skins, used for category / weapon counts.
+    async catalog(): Promise<CSItem[]> {
+        return (await getOrBuild("skins", build)).items
+    }
+
     async query({
         search,
         filters

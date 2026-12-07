@@ -22,12 +22,6 @@ async function build(): Promise<BuiltCategory> {
         items,
         filters: [
             {
-                prop: "price_range",
-                name: "Price",
-                type: "price-range",
-                options: []
-            },
-            {
                 prop: "tournament_event",
                 name: "Tournament",
                 type: "multi-select",

@@ -63,22 +63,10 @@ export default defineConfig({
                         },
                     },
                     {
-                        urlPattern:
-                            /^https:\/\/raw\.githubusercontent\.com\/ByMykel\/counter-strike-price-tracker\/.*/i,
-                        handler: "NetworkFirst",
-                        options: {
-                            cacheName: "price-tracker-data",
-                            expiration: {
-                                maxEntries: 5,
-                                maxAgeSeconds: 60 * 60,
-                            },
-                        },
-                    },
-                    {
-                        urlPattern: /^https:\/\/rsms\.me\/.*/i,
+                        urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
                         handler: "CacheFirst",
                         options: {
-                            cacheName: "inter-font",
+                            cacheName: "google-fonts",
                             expiration: {
                                 maxEntries: 10,
                                 maxAgeSeconds: 60 * 60 * 24 * 365,

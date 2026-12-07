@@ -8,7 +8,6 @@ const handleKeydown = (e: KeyboardEvent) => {
     if (e.ctrlKey && e.key === "d") {
         e.preventDefault()
         isDebugMode.value = !isDebugMode.value
-        console.log("Debug mode:", isDebugMode.value ? "enabled" : "disabled")
     }
 }
 

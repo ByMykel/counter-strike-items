@@ -4,11 +4,28 @@ const CHUNK_ERROR_KEY = "chunk_reload"
 
 const router = createRouter({
     history: createWebHashHistory("/counter-strike-items/"),
+    scrollBehavior(to, from, saved) {
+        // Opening/closing the item panel must not move the list underneath.
+        if (to.name === "item" || from.name === "item") return false
+        return saved ?? { top: 0 }
+    },
     routes: [
         {
             path: "/",
-            name: "home",
+            redirect: "/skins"
+        },
+        {
+            // The old "All" page now only serves search across every item.
+            path: "/search",
+            name: "search",
             component: () => import("../views/HomeView.vue")
+        },
+        {
+            // Shareable item page. Opened from a list it renders as a side
+            // panel over that list instead (see App.vue).
+            path: "/item/:id",
+            name: "item",
+            component: () => import("../views/ItemView.vue")
         },
         {
             path: "/skins",
@@ -89,11 +106,6 @@ const router = createRouter({
             path: "/highlights",
             name: "highlights",
             component: () => import("../views/HighlightsView.vue")
-        },
-        {
-            path: "/matrix",
-            name: "matrix",
-            component: () => import("../views/MatrixView.vue")
         }
     ]
 })

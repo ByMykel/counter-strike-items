@@ -1,117 +1,100 @@
 <template>
-    <div class="flex flex-col">
-        <button
-            type="button"
-            class="relative block h-[13.5rem] p-1 overflow-hidden border-2 border-transparent rounded-md outline-none cursor-pointer focus:border-[#ff5e65] hover:border-[#ff5e65]"
-            @click="$emit('show')"
-        >
-            <svg
-                v-if="isLoading"
-                class="absolute inset-0 z-10 m-auto size-6 animate-spin text-white/10"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
+    <RouterLink
+        :to="{ name: 'item', params: { id: item.id } }"
+        class="group relative flex flex-col overflow-hidden rounded-xl bg-card px-4 pt-4 aspect-[1/1.02] transition-colors duration-200 hover:bg-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+    >
+        <h3 class="truncate text-[13px] font-medium">
+            {{ item.name }}
+        </h3>
+        <p class="mt-0.5 truncate text-xs text-mute">
+            <template
+                v-for="(part, index) in subParts"
+                :key="index"
             >
-                <circle
-                    class="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    stroke-width="4"
-                />
-                <path
-                    class="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                />
-            </svg>
+                <span
+                    v-if="index > 0"
+                    class="mx-[5px] text-soft"
+                >·</span>{{ part }}
+            </template>
+        </p>
+
+        <div
+            class="relative grid min-h-0 flex-1 place-items-center px-[10%] pb-[14%] pt-[8%]"
+        >
+            <ImageSpinner v-if="isLoading" />
             <img
-                class="object-contain w-full pointer-events-none h-full py-4 rounded-md bg-black-300/80 bg-[url('../img/graph-paper.svg')]"
-                :class="{
-                    'pb-0': id.includes('agent-'),
-                    'border-2 border-yellow-500':
-                        isDebugMode && image.includes('githubusercontent')
-                }"
-                :src="image"
-                :alt="name"
+                class="max-h-full max-w-full object-contain transition-opacity duration-300"
+                :class="{ 'opacity-0': isLoading }"
+                :src="item.image"
+                :alt="item.name"
                 loading="lazy"
                 @load="isLoading = false"
                 @error="isLoading = false"
             >
-
-            <div class="absolute flex flex-col items-end gap-1 top-2 right-2">
-                <span
-                    v-if="souvenir"
-                    class="px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide rounded bg-[#ffd700]/90 text-gray-900"
-                >
-                    Souvenir
-                </span>
-                <span
-                    v-if="stattrak"
-                    class="px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide rounded bg-[#cf6a32]/90 text-white"
-                >
-                    StatTrak
-                </span>
-                <span
-                    v-if="genuine"
-                    class="px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide rounded bg-[#4d7455]/90 text-white"
-                >
-                    Genuine
-                </span>
-                <span
-                    v-if="phase"
-                    class="px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide rounded bg-[#5b98a8]/90 text-white"
-                >
-                    {{ phase }}
-                </span>
-            </div>
-        </button>
-        <div>
-            <p
-                class="text-sm truncate px-0.5 mt-1.5 text-white"
-                :title="name"
-            >
-                {{ name }}
-            </p>
-            <p
-                class="text-xs px-0.5"
-                :class="formattedPrice ? 'text-green-400' : 'text-black-100'"
-            >
-                {{ priceLabel }}
-            </p>
         </div>
-    </div>
+
+        <span
+            v-if="tag"
+            class="absolute bottom-3 right-3.5 text-xs text-mute transition-opacity duration-150 group-hover:opacity-0 group-focus-visible:opacity-0"
+        >
+            {{ tag }}
+        </span>
+        <div
+            class="absolute bottom-3 left-4 right-4 flex justify-between text-xs text-mute opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+        >
+            <span>{{ wearRange }}</span>
+            <span class="text-ink">View →</span>
+        </div>
+    </RouterLink>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from "vue"
+import { RouterLink } from "vue-router"
 import { useDebug } from "../composables/useDebug"
-import { usePriceStore } from "../stores/prices"
+import ImageSpinner from "./ImageSpinner.vue"
+import { CSItem } from "../types"
+
+const WEAR_SHORT: Record<string, string> = {
+    "Factory New": "FN",
+    "Minimal Wear": "MW",
+    "Field-Tested": "FT",
+    "Well-Worn": "WW",
+    "Battle-Scarred": "BS"
+}
 
 const props = defineProps<{
-    id: string
-    name: string
-    image: string
-    souvenir: boolean
-    stattrak: boolean
-    genuine: boolean
-    phase?: string | null
-    marketHashName?: string
+    item: CSItem
 }>()
 
-defineEmits(["show"])
-
 const { isDebugMode } = useDebug()
-const priceStore = usePriceStore()
 
 const isLoading = ref(true)
 
-const formattedPrice = computed(() => priceStore.getPrice(props.marketHashName))
-const priceLabel = computed(() => {
-    if (formattedPrice.value) return formattedPrice.value
-    return priceStore.isMarketable(props.marketHashName)
-        ? "No price available"
-        : "Not marketable"
+const subParts = computed(() => {
+    const parts: string[] = []
+    if (props.item.rarity?.name) parts.push(props.item.rarity.name)
+    const collection = props.item.collections?.[0]?.name
+    if (collection) parts.push(collection.replace(/^The /, ""))
+    return parts
+})
+
+const tag = computed(() => {
+    const item = props.item
+    // Debug: image comes from the GitHub fallback, not Valve's CDN
+    if (isDebugMode.value && item.image?.includes("githubusercontent"))
+        return "GitHub image"
+    if (item.phase) return item.phase
+    if (item.stattrak) return "StatTrak™"
+    if (item.souvenir) return "Souvenir"
+    if (item.genuine) return "Genuine"
+    return ""
+})
+
+const wearRange = computed(() => {
+    const wears: { name: string }[] = props.item.wears ?? []
+    const short = wears.map((w) => WEAR_SHORT[w.name]).filter(Boolean)
+    if (short.length > 1) return `${short[0]} – ${short[short.length - 1]}`
+    return short[0] ?? ""
 })
 </script>

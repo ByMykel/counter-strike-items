@@ -2,7 +2,7 @@
     <BaseItemListView
         :query="query"
         store-id="sticker-slabs"
-        title="Sticker Slabs - Counter-Strike items"
+        title="Sticker slabs - Counter-Strike items"
     />
 </template>
 

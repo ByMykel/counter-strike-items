@@ -1,6 +1,5 @@
 import { ref, computed, ComputedRef } from "vue"
 import { createListStore } from "../stores/list"
-import { useItemDetailStore } from "../stores/ItemDetail"
 import { useTitle } from "../composable/useTitle"
 import { CSItem, Filter } from "../types"
 
@@ -25,7 +24,6 @@ interface UseItemListViewOptions {
 export function useItemListView(options: UseItemListViewOptions) {
     const { query, storeId, title, filterTransform } = options
 
-    const itemDetailStore = useItemDetailStore()
     const listStore = createListStore({ query })(storeId)()
 
     const showFilters = ref<boolean>(false)
@@ -39,7 +37,6 @@ export function useItemListView(options: UseItemListViewOptions) {
     })
 
     function openFilters() {
-        itemDetailStore.deleteItem()
         showFilters.value = true
     }
 
@@ -47,18 +44,17 @@ export function useItemListView(options: UseItemListViewOptions) {
         showFilters.value = false
     }
 
-    function selectItem(id: string) {
-        showFilters.value = false
-        itemDetailStore.getItemDetails(id)
-    }
-
     function setFilters({ prop, value }: { prop: string; value: string[] }) {
         listStore.setFilters({ prop, value })
-        if (prop === "price_range") {
-            listStore.applyPriceFilter()
-        } else {
-            listStore.fetch()
-        }
+        listStore.fetch()
+    }
+
+    // Set several filters at once with a single fetch.
+    function replaceFilters(values: { [prop: string]: string[] }) {
+        Object.entries(values).forEach(([prop, value]) =>
+            listStore.setFilters({ prop, value })
+        )
+        listStore.fetch()
     }
 
     function removeFilters() {
@@ -91,16 +87,12 @@ export function useItemListView(options: UseItemListViewOptions) {
         // UI state
         showFilters,
 
-        // Sort
-        sortBy: computed(() => listStore.sortBy),
-        setSortBy: listStore.setSortBy,
-
         // Methods
         setSearch: listStore.setSearch,
         openFilters,
         closeFilters,
-        selectItem,
         setFilters,
+        replaceFilters,
         removeFilters,
         removeFilter
     }

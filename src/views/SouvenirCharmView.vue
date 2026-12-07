@@ -2,7 +2,7 @@
     <BaseItemListView
         :query="query"
         store-id="souvenir-charm"
-        title="Souvenir Charm - Counter-Strike items"
+        title="Souvenir charms - Counter-Strike items"
     />
 </template>
 
