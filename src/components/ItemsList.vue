@@ -118,7 +118,7 @@
 import { computed, ref, watch } from "vue"
 import { useIntersectionObserver, watchDebounced } from "@vueuse/core"
 import { MagnifyingGlassIcon } from "@heroicons/vue/20/solid"
-import { CSItem, Filter } from "../types"
+import { CSItem, Filter, FilterValues } from "../types"
 import ItemCard from "./ItemCard.vue"
 import ItemVideo from "./ItemVideo.vue"
 import ItemsSkeleton from "./ItemsSkeleton.vue"
@@ -136,7 +136,7 @@ const props = withDefaults(
         hasFilters?: boolean
         hasSelectedFilters?: boolean
         filters: Filter[]
-        filtersValues: { [prop: string]: string[] }
+        filtersValues: FilterValues
         isVideo?: boolean
         hasSearch?: boolean
     }>(),

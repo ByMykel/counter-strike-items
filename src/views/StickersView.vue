@@ -1,7 +1,6 @@
 <template>
     <BaseItemListView
         :query="query"
-        store-id="stickers"
         title="Stickers - Counter-Strike items"
     />
 </template>
@@ -10,5 +9,5 @@
 import BaseItemListView from "../components/BaseItemListView.vue"
 import StickersService from "../services/StickersService"
 
-const query = new StickersService().query
+const query = StickersService.query
 </script>

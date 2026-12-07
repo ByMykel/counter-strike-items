@@ -1,7 +1,6 @@
 <template>
     <BaseItemListView
         :query="query"
-        store-id="home"
         title="Search - Counter-Strike items"
         label="Search everything"
         :has-search="false"
@@ -25,8 +24,7 @@ import { Filter } from "../types"
 
 const { isDebugMode } = useDebug()
 
-const service = new HomeService()
-const query = service.query.bind(service)
+const query = HomeService.query
 
 // Filter out CDN filter when not in debug mode
 function filterTransform(filters: Filter[]): Filter[] {

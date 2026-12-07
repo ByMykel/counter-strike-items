@@ -19,7 +19,7 @@ export async function cachedGet<T = unknown>(url: string): Promise<T> {
         return entry.data as T
     }
 
-    // version param busts the service-worker cache when data/images change
+    // version param busts the browser cache when data/images change
     const version = getManifestId()
     const fetchUrl = version ? `${url}?v=${version}` : url
     const data = await axios.get(fetchUrl).then((res) => res.data)

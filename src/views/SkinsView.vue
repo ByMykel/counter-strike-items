@@ -1,7 +1,6 @@
 <template>
     <BaseItemListView
         :query="query"
-        store-id="skins"
         title="Skins - Counter-Strike items"
         label="Skins"
     >
@@ -73,6 +72,7 @@
 import { computed, ref } from "vue"
 import BaseItemListView from "../components/BaseItemListView.vue"
 import SkinService from "../services/SkinService"
+import type { ItemListView } from "../composables/useItemListView"
 import { CSItem } from "../types"
 
 const CATEGORY_ORDER = [
@@ -84,11 +84,10 @@ const CATEGORY_ORDER = [
     "Gloves"
 ]
 
-const service = new SkinService()
-const query = service.query.bind(service)
+const query = SkinService.query
 
 const catalog = ref<CSItem[]>([])
-service.catalog().then((items) => (catalog.value = items))
+SkinService.catalog().then((items) => (catalog.value = items))
 
 type Option = { id: string; name: string; count: number }
 
@@ -125,7 +124,7 @@ function weaponsFor(categoryId: string): Option[] {
     return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
 }
 
-type View = { filtersValues: { value: { [prop: string]: string[] } } }
+type View = Pick<ItemListView, "filtersValues">
 
 function activeCategory(view: View): string {
     const values = view.filtersValues.value.category ?? []

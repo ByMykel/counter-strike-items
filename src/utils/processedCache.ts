@@ -7,8 +7,8 @@ export interface BuiltCategory {
 
 // Session-lived, in-memory cache of the expensive per-category build
 // (fetch + enhance + filter-option generation). Survives in-app navigation
-// so switching pages never reprocesses. Cross-reload persistence is handled
-// by the service worker caching the raw JSON responses.
+// so switching pages never reprocesses. Across reloads the browser's HTTP
+// cache serves the raw JSON.
 const cache = new Map<string, BuiltCategory>()
 const inflight = new Map<string, Promise<BuiltCategory>>()
 

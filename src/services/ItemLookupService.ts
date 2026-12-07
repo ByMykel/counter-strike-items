@@ -1,4 +1,4 @@
-import { cachedGet } from "../utils/apiCache"
+import { apiUrl, fetchApiFile } from "./api"
 import { CSItem, ItemDetail } from "../types"
 
 /*
@@ -9,9 +9,6 @@ import { CSItem, ItemDetail } from "../types"
  * variants are addressed as "<skin id>_<wear index>[_st|_so]" (the same
  * ids skins_not_grouped.json uses) and are derived here instead of loaded.
  */
-
-const API =
-    "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en"
 
 const FILE_BY_PREFIX: Record<string, string> = {
     skin: "skins",
@@ -34,7 +31,7 @@ const FILE_BY_PREFIX: Record<string, string> = {
 // Raw API file an item id comes from (used by debug mode).
 export function apiFileUrl(id: string): string | null {
     const file = FILE_BY_PREFIX[id.split("-")[0]]
-    return file ? `${API}/${file}.json` : null
+    return file ? apiUrl(file) : null
 }
 
 const indexes = new Map<string, Promise<Map<string, CSItem>>>()
@@ -42,7 +39,7 @@ const indexes = new Map<string, Promise<Map<string, CSItem>>>()
 function loadIndex(file: string): Promise<Map<string, CSItem>> {
     let index = indexes.get(file)
     if (!index) {
-        index = cachedGet<CSItem[]>(`${API}/${file}.json`).then(
+        index = fetchApiFile<CSItem[]>(file).then(
             (list) => new Map(list.map((item) => [item.id, item]))
         )
         index.catch(() => indexes.delete(file))
@@ -192,7 +189,7 @@ const COLLECTIBLE_GROUPS: Record<string, string> = {
 }
 
 function collectibleGroupKey(item: CSItem): string | null {
-    const prefix = COLLECTIBLE_GROUPS[item.type]
+    const prefix = item.type ? COLLECTIBLE_GROUPS[item.type] : undefined
     if (!prefix) return null
     const key = item.original?.item_name?.split(prefix)?.[1]?.split("_")?.[0]
     return key ? `${item.type}:${key}` : null

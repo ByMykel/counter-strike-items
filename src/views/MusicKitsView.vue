@@ -1,7 +1,6 @@
 <template>
     <BaseItemListView
         :query="query"
-        store-id="music-kits"
         title="Music kits - Counter-Strike items"
     />
 </template>
@@ -10,5 +9,5 @@
 import BaseItemListView from "../components/BaseItemListView.vue"
 import MusicKitsService from "../services/MusicKitsService"
 
-const query = new MusicKitsService().query
+const query = MusicKitsService.query
 </script>

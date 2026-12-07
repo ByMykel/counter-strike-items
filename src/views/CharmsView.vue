@@ -1,7 +1,6 @@
 <template>
     <BaseItemListView
         :query="query"
-        store-id="charms"
         title="Charms - Counter-Strike items"
     />
 </template>
@@ -10,5 +9,5 @@
 import BaseItemListView from "../components/BaseItemListView.vue"
 import CharmsService from "../services/CharmsService"
 
-const query = new CharmsService().query
+const query = CharmsService.query
 </script>

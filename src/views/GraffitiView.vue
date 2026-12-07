@@ -1,7 +1,6 @@
 <template>
     <BaseItemListView
         :query="query"
-        store-id="graffiti"
         title="Graffiti - Counter-Strike items"
     />
 </template>
@@ -10,5 +9,5 @@
 import BaseItemListView from "../components/BaseItemListView.vue"
 import GraffitiService from "../services/GraffitiService"
 
-const query = new GraffitiService().query
+const query = GraffitiService.query
 </script>

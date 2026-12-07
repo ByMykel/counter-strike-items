@@ -98,12 +98,12 @@
 import { ref, watch, onUnmounted } from "vue"
 import { XMarkIcon, ChevronDownIcon } from "@heroicons/vue/20/solid"
 import FiltersPanelControl from "../components/FiltersPanelControl.vue"
-import { Filter } from "../types"
+import { Filter, FilterValues } from "../types"
 
 const props = defineProps<{
     open: boolean
     filters: Filter[]
-    filtersValues: { [prop: string]: string[] }
+    filtersValues: FilterValues
 }>()
 
 defineEmits(["close", "set-filters", "remove-filters"])

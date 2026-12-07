@@ -43,22 +43,10 @@ import { computed } from "vue"
 import ItemsList from "./ItemsList.vue"
 import FiltersPanel from "./FiltersPanel.vue"
 import { useItemListView } from "../composables/useItemListView"
-import { CSItem, Filter } from "../types"
-
-type QueryFunction = ({
-    search,
-    filters
-}: {
-    search: string
-    filters: { [prop: string]: string[] }
-}) => Promise<{
-    items: CSItem[]
-    filters?: Filter[]
-}>
+import type { Filter, QueryFunction } from "../types"
 
 interface Props {
     query: QueryFunction
-    storeId: string
     title: string
     label?: string
     filterTransform?: (filters: Filter[]) => Filter[]
@@ -78,7 +66,6 @@ const heading = computed(() => props.title.split(" - ")[0])
 
 const view = useItemListView({
     query: props.query,
-    storeId: props.storeId,
     title: props.title,
     filterTransform: props.filterTransform
 })

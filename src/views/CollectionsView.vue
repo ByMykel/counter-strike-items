@@ -1,7 +1,6 @@
 <template>
     <BaseItemListView
         :query="query"
-        store-id="collections"
         title="Collections - Counter-Strike items"
     />
 </template>
@@ -10,5 +9,5 @@
 import BaseItemListView from "../components/BaseItemListView.vue"
 import CollectionsService from "../services/CollectionsService"
 
-const query = new CollectionsService().query
+const query = CollectionsService.query
 </script>

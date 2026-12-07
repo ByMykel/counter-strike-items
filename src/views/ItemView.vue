@@ -129,13 +129,12 @@ useTitle(
 
 // Other skins for the same weapon
 const more = ref<CSItem[]>([])
-const skinService = new SkinService()
 watch(
     () => raw.value.weapon?.id as string | undefined,
     async (weaponId) => {
         more.value = []
         if (!weaponId || !store.selected?.id.startsWith("skin-")) return
-        const { items } = await skinService.query({
+        const { items } = await SkinService.query({
             search: "",
             filters: { weapon: [weaponId] }
         })

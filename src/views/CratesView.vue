@@ -1,7 +1,6 @@
 <template>
     <BaseItemListView
         :query="query"
-        store-id="crates"
         title="Cases &amp; capsules - Counter-Strike items"
     />
 </template>
@@ -10,5 +9,5 @@
 import BaseItemListView from "../components/BaseItemListView.vue"
 import CratesService from "../services/CratesService"
 
-const query = new CratesService().query
+const query = CratesService.query
 </script>

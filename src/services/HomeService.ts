@@ -1,85 +1,54 @@
-import { cachedGet } from "../utils/apiCache"
 import { filterItems, shuffleArrayWithSeed } from "../utils/index"
-import { getOrBuild, BuiltCategory } from "../utils/processedCache"
-import { CSItem } from "../types"
+import { getOrBuild } from "../utils/processedCache"
+import { fetchApiFile } from "./api"
+import type { CSItem, Filter, ListQuery, ListResult } from "../types"
 
-async function build(): Promise<BuiltCategory> {
-    const rawData = await cachedGet<Record<string, CSItem>>(
-        `https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/all.json`
-    )
+// Search page: every item (all.json), with an image-domain filter for debug.
+async function build() {
+    const all = await fetchApiFile<Record<string, CSItem>>("all")
 
-    const items = Object.values(rawData).map((item): CSItem => {
-        let imageDomain = "unknown"
-        if (item.image) {
-            try {
-                const url = new URL(item.image)
-                imageDomain = url.hostname
-            } catch {
-                // If URL parsing fails, try to extract domain from string
-                const match = item.image.match(/https?:\/\/([^\/]+)/)
-                if (match) {
-                    imageDomain = match[1]
-                }
-            }
+    const items = Object.values(all).map((item): CSItem => ({
+        ...item,
+        image_domain: imageDomain(item.image)
+    }))
+    const domains = [
+        ...new Set(items.map((item) => String(item.image_domain)))
+    ].sort()
+    const filters: Filter[] = [
+        {
+            prop: "image_domain",
+            name: "Image domain",
+            type: "multi-select",
+            options: domains.map((domain) => ({ id: domain, name: domain }))
         }
-        return {
-            ...item,
-            image_domain: imageDomain
-        }
-    })
+    ]
+    return { items, filters }
+}
 
-    // Get unique domains from all items
-    const uniqueDomains = Array.from(
-        new Set(
-            items
-                .map((item) => item.image_domain)
-                .filter((domain): domain is string => Boolean(domain))
-        )
-    ).sort()
-
-    return {
-        items,
-        filters: [
-            {
-                prop: "image_domain",
-                name: "Image domain",
-                type: "multi-select",
-                options: uniqueDomains.map((domain) => ({
-                    id: domain,
-                    name: domain
-                }))
-            }
-        ]
+function imageDomain(image?: string): string {
+    if (!image) return "unknown"
+    try {
+        return new URL(image).hostname
+    } catch {
+        return image.match(/https?:\/\/([^/]+)/)?.[1] ?? "unknown"
     }
 }
 
-export default class HomeService {
-    async query({
-        search,
-        filters
-    }: {
-        search: string
-        filters: { [prop: string]: string[] }
-    }) {
-        const built = await getOrBuild("home", build)
-
-        let filteredItems
-        if (Object.keys(filters).length > 0) {
-            filteredItems = filterItems(built.items, search, filters)
-        } else if (search) {
-            filteredItems = filterItems(built.items, search)
-        } else {
-            // Copy before shuffling — shuffleArrayWithSeed mutates in place and
-            // built.items is the shared cached array.
-            filteredItems = shuffleArrayWithSeed(
-                [...built.items],
-                new Date().toISOString().slice(0, 10)
-            )
-        }
-
+async function query({ search, filters }: ListQuery): Promise<ListResult> {
+    const built = await getOrBuild("home", build)
+    if (search || Object.keys(filters).length) {
         return {
-            items: filteredItems,
+            items: filterItems(built.items, search, filters),
             filters: built.filters
         }
     }
+    // Nothing typed yet: a daily shuffle. Copy first — the shuffle mutates
+    // and built.items is the shared cached array.
+    const today = new Date().toISOString().slice(0, 10)
+    return {
+        items: shuffleArrayWithSeed([...built.items], today),
+        filters: built.filters
+    }
 }
+
+export default { query }

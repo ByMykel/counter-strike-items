@@ -210,12 +210,12 @@ import steamIcon from "../assets/markets/steam.png"
 import skinportIcon from "../assets/markets/skinport.png"
 import buffIcon from "../assets/markets/buff163.png"
 import csfloatIcon from "../assets/markets/csfloat.png"
-import { ItemDetail } from "../types"
+import type { CSItem, ItemDetail } from "../types"
 
 const props = withDefaults(
     defineProps<{
-        selected: ItemDetail & { [key: string]: any }
-        raw: { [key: string]: any }
+        selected: ItemDetail
+        raw: CSItem
         layout?: "panel" | "page"
     }>(),
     { layout: "panel" }

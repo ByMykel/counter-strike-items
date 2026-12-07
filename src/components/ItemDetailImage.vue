@@ -5,9 +5,9 @@
             small
         />
         <img
-            class="max-h-full max-w-full object-contain transition-opacity"
+            class="absolute inset-0 size-full object-contain transition-opacity"
             :class="{ 'opacity-0': isLoading }"
-            :src="src"
+            :src="steamImage(src, 62)"
             :alt="alt"
             loading="lazy"
             @load="isLoading = false"
@@ -19,6 +19,7 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import ImageSpinner from "./ImageSpinner.vue"
+import { steamImage } from "../utils/steamImage"
 
 defineProps<{
     src: string

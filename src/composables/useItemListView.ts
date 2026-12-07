@@ -1,99 +1,139 @@
-import { ref, computed, ComputedRef } from "vue"
-import { createListStore } from "../stores/list"
+import { ref, shallowRef, computed, onMounted } from "vue"
+import { useRoute, useRouter, type LocationQuery } from "vue-router"
 import { useTitle } from "../composable/useTitle"
-import { CSItem, Filter } from "../types"
-
-type QueryFunction = ({
-    search,
-    filters
-}: {
-    search: string
-    filters: { [prop: string]: string[] }
-}) => Promise<{
-    items: CSItem[]
-    filters?: Filter[]
-}>
+import type { CSItem, Filter, FilterValues, QueryFunction } from "../types"
 
 interface UseItemListViewOptions {
     query: QueryFunction
-    storeId: string
     title: string
     filterTransform?: (filters: Filter[]) => Filter[]
 }
 
-export function useItemListView(options: UseItemListViewOptions) {
-    const { query, storeId, title, filterTransform } = options
+/** Search text and filters from the URL (`?q=…&weapon=a&weapon=b`). */
+function readQuery(query: LocationQuery) {
+    const search = typeof query.q === "string" ? query.q : ""
+    const filters: FilterValues = {}
+    for (const [key, value] of Object.entries(query)) {
+        if (key === "q" || !value) continue
+        const values = (Array.isArray(value) ? value : value.split(",")).filter(
+            (v): v is string => typeof v === "string" && v !== ""
+        )
+        if (values.length) filters[key] = values
+    }
+    return { search, filters }
+}
 
-    const listStore = createListStore({ query })(storeId)()
+/**
+ * State of one list page (search, filters, results), kept in sync with the
+ * URL so a filtered list can be shared. Lives and dies with the page.
+ */
+export function useItemListView({
+    query,
+    title,
+    filterTransform
+}: UseItemListViewOptions) {
+    const route = useRoute()
+    const router = useRouter()
 
-    const showFilters = ref<boolean>(false)
+    const loading = ref(false)
+    const search = ref("")
+    // Full filtered list; the grid renders it progressively.
+    const items = shallowRef<CSItem[]>([])
+    const allFilters = shallowRef<Filter[]>([])
+    const filtersValues = ref<FilterValues>({})
+    const showFilters = ref(false)
 
-    // Apply filter transform if provided, otherwise use filters directly
-    const visibleFilters: ComputedRef<Filter[]> = computed(() => {
-        if (filterTransform) {
-            return filterTransform(listStore.filters)
+    // Ignore results of a request that a newer one has replaced.
+    let requestId = 0
+    async function fetch() {
+        const id = ++requestId
+        loading.value = true
+        items.value = []
+        try {
+            const result = await query({
+                search: search.value,
+                filters: filtersValues.value
+            })
+            if (id !== requestId) return
+            items.value = result.items
+            allFilters.value = result.filters
+        } catch (error) {
+            console.error(error instanceof Error ? error.message : error)
+        } finally {
+            if (id === requestId) loading.value = false
         }
-        return listStore.filters
+    }
+
+    // URL is rebuilt from scratch so removed filters leave it too.
+    function syncUrl() {
+        const next: Record<string, string | string[]> = {}
+        if (search.value) next.q = search.value
+        for (const [key, values] of Object.entries(filtersValues.value)) {
+            if (values.length) next[key] = values
+        }
+        router.push({ query: next })
+    }
+
+    function update(change: () => void) {
+        change()
+        syncUrl()
+        fetch()
+    }
+
+    function setValues(prop: string, values: string[]) {
+        const next = { ...filtersValues.value }
+        if (values.length) next[prop] = values
+        else delete next[prop]
+        filtersValues.value = next
+    }
+
+    onMounted(() => {
+        const fromUrl = readQuery(route.query)
+        search.value = fromUrl.search
+        filtersValues.value = fromUrl.filters
+        fetch()
     })
 
-    function openFilters() {
-        showFilters.value = true
-    }
-
-    function closeFilters() {
-        showFilters.value = false
-    }
-
-    function setFilters({ prop, value }: { prop: string; value: string[] }) {
-        listStore.setFilters({ prop, value })
-        listStore.fetch()
-    }
-
-    // Set several filters at once with a single fetch.
-    function replaceFilters(values: { [prop: string]: string[] }) {
-        Object.entries(values).forEach(([prop, value]) =>
-            listStore.setFilters({ prop, value })
-        )
-        listStore.fetch()
-    }
-
-    function removeFilters() {
-        listStore.removeFilters()
-        listStore.fetch()
-    }
-
-    function removeFilter({ prop, value }: { prop: string; value: string }) {
-        const currentValues = listStore.filtersValues[prop] ?? []
-        const newValues = currentValues.filter((v) => v !== value)
-        listStore.setFilters({ prop, value: newValues })
-        listStore.fetch()
-    }
+    const filters = computed(() =>
+        filterTransform ? filterTransform(allFilters.value) : allFilters.value
+    )
 
     useTitle(title)
 
     return {
-        // Store state
-        items: computed(() => listStore.items),
-        itemsCount: computed(() => listStore.itemsCount),
-        loading: computed(() => listStore.loading),
-        search: computed(() => listStore.search),
-        filters: visibleFilters,
-        filtersValues: computed(() => listStore.filtersValues),
-        hasFilters: computed(() => visibleFilters.value.length > 0),
+        items,
+        itemsCount: computed(() => items.value.length),
+        loading,
+        search,
+        filters,
+        filtersValues,
+        hasFilters: computed(() => filters.value.length > 0),
         hasSelectedFilters: computed(
-            () => Object.keys(listStore.filtersValues).length > 0
+            () => Object.keys(filtersValues.value).length > 0
         ),
-
-        // UI state
         showFilters,
 
-        // Methods
-        setSearch: listStore.setSearch,
-        openFilters,
-        closeFilters,
-        setFilters,
-        replaceFilters,
-        removeFilters,
-        removeFilter
+        setSearch: (text: string) => update(() => (search.value = text)),
+        setFilters: ({ prop, value }: { prop: string; value: string[] }) =>
+            update(() => setValues(prop, value)),
+        // Several filters at once, one fetch
+        replaceFilters: (values: FilterValues) =>
+            update(() =>
+                Object.entries(values).forEach(([prop, value]) =>
+                    setValues(prop, value)
+                )
+            ),
+        removeFilter: ({ prop, value }: { prop: string; value: string }) =>
+            update(() =>
+                setValues(
+                    prop,
+                    (filtersValues.value[prop] ?? []).filter((v) => v !== value)
+                )
+            ),
+        removeFilters: () => update(() => (filtersValues.value = {})),
+        openFilters: () => (showFilters.value = true),
+        closeFilters: () => (showFilters.value = false)
     }
 }
+
+export type ItemListView = ReturnType<typeof useItemListView>

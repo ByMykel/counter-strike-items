@@ -1,44 +1,9 @@
-import { cachedGet } from "../utils/apiCache"
-import { filterItems, generateOptionsBatch } from "../utils"
-import { getOrBuild, BuiltCategory } from "../utils/processedCache"
-import { CSItem } from "../types"
+import { defineCategory } from "./category"
 
-async function build(): Promise<BuiltCategory> {
-    const items = await cachedGet<CSItem[]>(
-        `https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/agents.json`
-    )
-
-    const [rarity, team] = generateOptionsBatch(items, [
-        { type: "fromNestedSingleProperty", property: "rarity" },
-        { type: "fromNestedSingleProperty", property: "team" }
-    ])
-
-    return {
-        items,
-        filters: [
-            {
-                prop: "rarity",
-                name: "Rarity",
-                type: "multi-select",
-                options: rarity
-            },
-            { prop: "team", name: "Team", type: "multi-select", options: team }
-        ]
-    }
-}
-
-export default class AgentsService {
-    async query({
-        search,
-        filters
-    }: {
-        search: string
-        filters: { [prop: string]: string[] }
-    }) {
-        const built = await getOrBuild("agents", build)
-        return {
-            items: filterItems(built.items, search, filters),
-            filters: built.filters
-        }
-    }
-}
+export default defineCategory({
+    file: "agents",
+    filters: [
+        { prop: "rarity", name: "Rarity", from: "fromNestedSingleProperty" },
+        { prop: "team", name: "Team", from: "fromNestedSingleProperty" }
+    ]
+})

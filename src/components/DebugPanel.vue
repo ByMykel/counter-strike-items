@@ -90,12 +90,13 @@ import { useClipboard } from "@vueuse/core"
 import { useDebug } from "../composables/useDebug"
 import { apiFileUrl } from "../services/ItemLookupService"
 import RawDataTable from "./RawDataTable.vue"
+import type { CSItem, ItemDetail } from "../types"
 
 const MODES = ["JSON", "Table"] as const
 
 const props = defineProps<{
-    selected: { [key: string]: any }
-    rawItemData: { [key: string]: any }
+    selected: ItemDetail
+    rawItemData: CSItem
 }>()
 
 const { isDebugMode } = useDebug()

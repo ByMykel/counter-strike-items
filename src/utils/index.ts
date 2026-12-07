@@ -1,5 +1,5 @@
 import Fuse from "fuse.js"
-import { CSItem, FilterOption } from "../types"
+import { CSItem, FilterOption, FilterValues } from "../types"
 
 const fuseCache = new Map<string, Fuse<CSItem>>()
 
@@ -82,7 +82,7 @@ export function shuffleArrayWithSeed<T>(array: T[], str = ""): T[] {
 export function filterItems(
     items: CSItem[],
     search = "",
-    filters: { [prop: string]: string[] } = {}
+    filters: FilterValues = {}
 ): CSItem[] {
     const searchProperties = ["name", "market_hash_name"]
 
@@ -120,17 +120,18 @@ export function filterItems(
                 if (itemProp == null) return false
 
                 if (Array.isArray(itemProp)) {
-                    // If the item property is an array, check if any of its values match the filters
-                    return itemProp
-                        .map((subItem) => subItem.id)
-                        .some((id) => filterValues.includes(id))
+                    // Array of references: any of them matching is enough
+                    return itemProp.some((sub) => {
+                        const ref = refOf(sub)
+                        return ref !== null && filterValues.includes(ref.id)
+                    })
                 }
 
                 // Direct match for string, boolean, or object with an 'id'
                 return filterValues.includes(
                     typeof itemProp === "object"
-                        ? itemProp?.id?.toString()
-                        : itemProp.toString()
+                        ? (refOf(itemProp)?.id ?? "")
+                        : String(itemProp)
                 )
             })
         })
@@ -139,7 +140,14 @@ export function filterItems(
     return filteredItems
 }
 
-type OptionConfig = {
+/** Reads `.id` / `.name` of an API reference object (`{ id, name }`). */
+function refOf(value: unknown): { id: string; name: string } | null {
+    if (value == null || typeof value !== "object") return null
+    const { id, name } = value as { id?: unknown; name?: unknown }
+    return { id: String(id), name: String(name) }
+}
+
+export type OptionConfig = {
     type: "fromProperty" | "fromNestedProperty" | "fromNestedSingleProperty"
     property: string
 }
@@ -172,8 +180,9 @@ export function generateOptionsBatch(
                     break
                 }
                 case "fromNestedSingleProperty": {
-                    if (!value) break
-                    if (String(value.id) === "null") {
+                    const ref = refOf(value)
+                    if (!ref) break
+                    if (ref.id === "null") {
                         if (!seen[i].has("null")) {
                             seen[i].add("null")
                             // Nested prop explicitly "null" → a "None" option.
@@ -181,20 +190,19 @@ export function generateOptionsBatch(
                         }
                         break
                     }
-                    const id = String(value.id)
-                    if (!seen[i].has(id)) {
-                        seen[i].add(id)
-                        out[i].push({ id, name: String(value.name) })
+                    if (!seen[i].has(ref.id)) {
+                        seen[i].add(ref.id)
+                        out[i].push(ref)
                     }
                     break
                 }
                 case "fromNestedProperty": {
-                    if (!value) break
+                    if (!Array.isArray(value)) break
                     for (const v of value) {
-                        const id = String(v.id)
-                        if (!seen[i].has(id)) {
-                            seen[i].add(id)
-                            out[i].push({ id, name: String(v.name) })
+                        const ref = refOf(v)
+                        if (ref && !seen[i].has(ref.id)) {
+                            seen[i].add(ref.id)
+                            out[i].push(ref)
                         }
                     }
                     break
