@@ -1,1 +1,0 @@
-import{At as e,L as t,W as n,et as r}from"./ui-vendor-BUhFdsR8.js";import{t as i}from"./BaseItemListView-BnANzP3P.js";import{t as a}from"./SkinService-DIBVwg9Y.js";var o=n({__name:`SkinsView`,setup(n){let o=new a().query;return(n,a)=>(r(),t(i,{query:e(o),"store-id":`skins`,title:`Skins - Counter-Strike items`},null,8,[`query`]))}});export{o as default};

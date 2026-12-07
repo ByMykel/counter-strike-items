@@ -4,16 +4,28 @@
         <meta charset="UTF-8" />
         <link rel="icon" type="image/x-icon" href="/counter-strike-items/favicon.ico" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="preconnect" href="https://rsms.me" crossorigin />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
         <link rel="dns-prefetch" href="https://steamcdn-a.akamaihd.net" />
-        <link href="https://rsms.me/inter/inter.css" rel="stylesheet" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
         <link
             rel="apple-touch-icon"
             href="/counter-strike-items/apple-touch-icon-180x180.png"
             sizes="180x180"
         />
-        <meta name="theme-color" content="#090909" />
+        <meta name="theme-color" content="#ffffff" />
+        <script>
+            // Apply the saved / system theme before first paint (no flash).
+            (function () {
+                var saved = localStorage.getItem("theme")
+                var dark = saved && saved !== "auto" ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
+                if (dark) document.documentElement.classList.add("dark")
+            })()
+        </script>
 
         <!-- Primary Meta Tags -->
         <title>Counter-Strike items</title>
@@ -56,14 +68,12 @@
         />
 
         <!-- Meta Tags Generated with https://metatags.io -->
-      <script type="module" crossorigin src="/counter-strike-items/assets/index-C_PB1FIO.js"></script>
-      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/rolldown-runtime-BLXQ4ufn.js">
-      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/ui-vendor-BUhFdsR8.js">
-      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/vue-vendor-RfC6P2TR.js">
-      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/utils-vendor-BqDgGkcF.js">
-      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/search-Bc8PPHCV.js">
-      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/vueuse-DxNz3eZ3.js">
-      <link rel="stylesheet" crossorigin href="/counter-strike-items/assets/index-CIWsz_YU.css">
+      <script type="module" crossorigin src="/counter-strike-items/assets/index-D3MirOUS.js"></script>
+      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/ui-vendor-98VoAzCX.js">
+      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/vue-vendor-O3TUpKNk.js">
+      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/vueuse-C-iWMgoy.js">
+      <link rel="modulepreload" crossorigin href="/counter-strike-items/assets/utils-vendor-fj5D2CWQ.js">
+      <link rel="stylesheet" crossorigin href="/counter-strike-items/assets/index-DwjNdKdZ.css">
     <link rel="manifest" href="/counter-strike-items/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/counter-strike-items/registerSW.js"></script></head>
     <body>
         <div id="app"></div>
