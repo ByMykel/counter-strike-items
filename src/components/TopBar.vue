@@ -95,6 +95,15 @@
                     ref="menu"
                     class="absolute inset-x-0 top-full h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t border-line bg-page sm:inset-x-auto sm:left-4 sm:top-14 sm:h-auto sm:w-[min(820px,calc(100vw-32px))] sm:overflow-visible sm:border shadow-[0_12px_32px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.5)] sm:left-4"
                 >
+                    <!-- Phones: the header quick links are hidden -->
+                    <RouterLink
+                        to="/"
+                        class="flex items-baseline justify-between border-b border-line px-4 py-4 sm:hidden"
+                        @click="menuOpen = false"
+                    >
+                        <span class="text-sm font-medium">Latest update</span>
+                        <span class="text-[13px] text-mute">New items</span>
+                    </RouterLink>
                     <div class="grid sm:grid-cols-3">
                         <div
                             v-for="(group, index) in groups"
