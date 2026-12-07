@@ -1,0 +1,1 @@
+import{C as e,M as t,N as n,d as r,v as i}from"./vue-vendor-Dw3c81-u.js";var a=e({__name:`ItemsSkeleton`,props:{numberItems:{default:30}},setup(e){return(a,o)=>(t(!0),i(r,null,n(e.numberItems,e=>(t(),i(`div`,{key:`skeleton-${e}`,class:`aspect-[1/1.02] animate-pulse rounded-xl bg-card`}))),128))}});export{a as t};
