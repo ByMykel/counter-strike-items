@@ -1,7 +1,7 @@
 import { cachedGet } from "../utils/apiCache"
 
 /** CSGO-API (English) — every list and lookup reads from here. */
-export const API_BASE =
+const API_BASE =
     "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en"
 
 export const apiUrl = (file: string) => `${API_BASE}/${file}.json`

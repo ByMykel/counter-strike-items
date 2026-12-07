@@ -1,6 +1,6 @@
 import { defineCategory, type FilterSpec } from "./category"
 
-export const HIGHLIGHT_FILTERS: FilterSpec[] = [
+const HIGHLIGHT_FILTERS: FilterSpec[] = [
     { prop: "tournament_event", name: "Tournament", from: "fromProperty" },
     { prop: "tournament_player", name: "Player", from: "fromProperty" },
     { prop: "map", name: "Map", from: "fromProperty" },

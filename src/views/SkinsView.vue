@@ -1,7 +1,7 @@
 <template>
     <BaseItemListView
         :query="query"
-        title="Skins - Counter-Strike items"
+        title="Skins · Counter-Strike items"
         label="Skins"
     >
         <template #heading="{ view }">

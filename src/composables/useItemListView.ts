@@ -1,6 +1,6 @@
 import { ref, shallowRef, computed, onMounted } from "vue"
 import { useRoute, useRouter, type LocationQuery } from "vue-router"
-import { useTitle } from "../composable/useTitle"
+import { useTitle } from "./useTitle"
 import type { CSItem, Filter, FilterValues, QueryFunction } from "../types"
 
 interface UseItemListViewOptions {

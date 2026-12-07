@@ -61,8 +61,8 @@ const props = withDefaults(defineProps<Props>(), {
     hasSearch: true
 })
 
-// "Stickers - Counter-Strike items" → "Stickers"
-const heading = computed(() => props.title.split(" - ")[0])
+// "Stickers · Counter-Strike items" → "Stickers"
+const heading = computed(() => props.title.split(" · ")[0])
 
 const view = useItemListView({
     query: props.query,

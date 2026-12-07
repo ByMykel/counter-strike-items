@@ -76,7 +76,7 @@ import { RouterLink, useRoute } from "vue-router"
 import ItemDetailContent from "../components/ItemDetailContent.vue"
 import ItemCard from "../components/ItemCard.vue"
 import { useItemDetailStore } from "../stores/ItemDetail"
-import { useTitle } from "../composable/useTitle"
+import { useTitle } from "../composables/useTitle"
 import SkinService from "../services/SkinService"
 import { CSItem } from "../types"
 
@@ -122,7 +122,7 @@ const section = computed(() => {
 useTitle(
     computed(() =>
         store.selected
-            ? `${store.selected.name} - Counter-Strike items`
+            ? `${store.selected.name} · Counter-Strike items`
             : "Counter-Strike items"
     )
 )

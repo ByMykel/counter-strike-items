@@ -78,13 +78,15 @@
                             v-if="show[filter.prop]"
                             class="pb-4"
                         >
-                            <FiltersPanelControl
-                                :prop="filter.prop"
-                                :name="filter.name"
-                                :type="filter.type"
+                            <MultiSelectFilter
                                 :options="filter.options"
                                 :values="filtersValues[filter.prop] ?? []"
-                                @update:values="$emit('set-filters', $event)"
+                                @update:values="
+                                    $emit('set-filters', {
+                                        prop: filter.prop,
+                                        value: $event
+                                    })
+                                "
                             />
                         </div>
                     </div>
@@ -97,7 +99,7 @@
 <script setup lang="ts">
 import { ref, watch, onUnmounted } from "vue"
 import { XMarkIcon, ChevronDownIcon } from "@heroicons/vue/20/solid"
-import FiltersPanelControl from "../components/FiltersPanelControl.vue"
+import MultiSelectFilter from "./MultiSelectFilter.vue"
 import { Filter, FilterValues } from "../types"
 
 const props = defineProps<{

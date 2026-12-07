@@ -1,7 +1,7 @@
 <template>
     <BaseItemListView
         :query="query"
-        title="Sticker slabs - Counter-Strike items"
+        title="Sticker slabs · Counter-Strike items"
     />
 </template>
 

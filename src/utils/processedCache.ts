@@ -1,6 +1,6 @@
 import { CSItem, Filter } from "../types"
 
-export interface BuiltCategory {
+interface BuiltCategory {
     items: CSItem[]
     filters: Filter[]
 }
@@ -37,7 +37,6 @@ export async function getOrBuild(
     return promise
 }
 
-export function clearProcessedCache(key?: string) {
-    if (key) cache.delete(key)
-    else cache.clear()
+export function clearProcessedCache() {
+    cache.clear()
 }

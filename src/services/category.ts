@@ -20,7 +20,7 @@ export type FilterSpec = { prop: string; name: string } & (
     | { options: FilterOption[]; from?: never; extra?: never }
 )
 
-export const YES_NO: FilterOption[] = [
+const YES_NO: FilterOption[] = [
     { id: "true", name: "Yes" },
     { id: "false", name: "No" }
 ]
@@ -31,7 +31,7 @@ export const yesNo = (prop: string, name: string): FilterSpec => ({
     options: YES_NO
 })
 
-export interface CategoryConfig {
+interface CategoryConfig {
     /** Cache key; defaults to `file`. */
     key?: string
     /** API file name without `.json`, e.g. "stickers". */

@@ -1,7 +1,7 @@
 <template>
     <BaseItemListView
         :query="query"
-        title="Search - Counter-Strike items"
+        title="Search · Counter-Strike items"
         label="Search everything"
         :has-search="false"
         :filter-transform="filterTransform"

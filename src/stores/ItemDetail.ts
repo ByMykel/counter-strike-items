@@ -34,11 +34,6 @@ export const useItemDetailStore = defineStore("item-detail", () => {
         }
     }
 
-    function deleteItem() {
-        selected.value = undefined
-        loading.value = false
-    }
-
     // The item route is the single source of truth for what is selected.
     watch(
         () => (route.name === "item" ? String(route.params.id) : null),
@@ -51,9 +46,6 @@ export const useItemDetailStore = defineStore("item-detail", () => {
     return {
         selected,
         raw,
-        loading,
-
-        getItemDetails,
-        deleteItem
+        loading
     }
 })

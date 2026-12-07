@@ -52,7 +52,7 @@ function loadIndex(file: string): Promise<Map<string, CSItem>> {
     return index
 }
 
-export interface ItemLookup {
+interface ItemLookup {
     selected: ItemDetail
     raw: CSItem
 }
