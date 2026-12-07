@@ -36,6 +36,10 @@ export function apiFileUrl(id: string): string | null {
 
 const indexes = new Map<string, Promise<Map<string, CSItem>>>()
 
+export function clearLookupCache() {
+    indexes.clear()
+}
+
 function loadIndex(file: string): Promise<Map<string, CSItem>> {
     let index = indexes.get(file)
     if (!index) {

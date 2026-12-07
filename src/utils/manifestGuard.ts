@@ -1,5 +1,6 @@
 import { clearApiCache } from "./apiCache"
 import { clearProcessedCache } from "./processedCache"
+import { clearLookupCache } from "../services/ItemLookupService"
 import { getManifestId, setManifestId } from "./manifestId"
 
 const MARKER_URLS = [
@@ -35,6 +36,7 @@ export async function checkManifest(): Promise<boolean> {
 
     clearApiCache()
     clearProcessedCache()
+    clearLookupCache()
     setManifestId(remote)
     return true
 }

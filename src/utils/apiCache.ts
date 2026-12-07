@@ -1,32 +1,28 @@
-import axios from "axios"
 import { getManifestId } from "./manifestId"
 
-interface CacheEntry {
-    data: unknown
-    timestamp: number
-}
+/*
+ * One download per API file per session. The same file is often wanted by
+ * two places at once (e.g. skins.json by the Skins list and the item
+ * lookup), so the promise is shared and the multi-MB JSON is parsed once.
+ * Results are shared references: treat them as read-only.
+ */
+const cache = new Map<string, Promise<unknown>>()
 
-const cache = new Map<string, CacheEntry>()
-const TTL = 5 * 60 * 1000 // 5 minutes
-
-// Returns the cached reference directly (no structuredClone). Callers must
-// treat the result as immutable / read-only. Cloning multi-MB payloads on
-// every call was a major source of jank.
-export async function cachedGet<T = unknown>(url: string): Promise<T> {
-    const entry = cache.get(url)
-
-    if (entry && Date.now() - entry.timestamp < TTL) {
-        return entry.data as T
+export function cachedGet<T = unknown>(url: string): Promise<T> {
+    let request = cache.get(url)
+    if (!request) {
+        // version param busts the browser cache when data/images change
+        const version = getManifestId()
+        request = fetch(version ? `${url}?v=${version}` : url).then((res) => {
+            if (!res.ok)
+                throw new Error(`${res.status} ${res.statusText}: ${url}`)
+            return res.json()
+        })
+        // Failed requests can be retried
+        request.catch(() => cache.delete(url))
+        cache.set(url, request)
     }
-
-    // version param busts the browser cache when data/images change
-    const version = getManifestId()
-    const fetchUrl = version ? `${url}?v=${version}` : url
-    const data = await axios.get(fetchUrl).then((res) => res.data)
-
-    cache.set(url, { data, timestamp: Date.now() })
-
-    return data as T
+    return request as Promise<T>
 }
 
 export function clearApiCache() {
