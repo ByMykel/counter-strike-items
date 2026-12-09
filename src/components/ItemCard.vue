@@ -24,7 +24,7 @@
             <ImageSpinner v-if="isLoading" />
             <img
                 class="max-h-full max-w-full object-contain transition-opacity duration-300"
-                :class="{ 'opacity-0': isLoading }"
+                :class="{ 'opacity-0': isLoading, 'size-44': isSvg(item.image) }"
                 :src="item.image"
                 :alt="item.name"
                 loading="lazy"
@@ -54,6 +54,7 @@ import { RouterLink } from "vue-router"
 import { useDebug } from "../composables/useDebug"
 import ImageSpinner from "./ImageSpinner.vue"
 import { CSItem } from "../types"
+import { isSvg } from "../utils/isSvg"
 
 const WEAR_SHORT: Record<string, string> = {
     "Factory New": "FN",

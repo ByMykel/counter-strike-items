@@ -16,7 +16,7 @@
                 <img
                     :key="selected.id"
                     class="max-h-full max-w-full object-contain"
-                    :class="{ 'opacity-0': imageLoading }"
+                    :class="{ 'opacity-0': imageLoading, 'size-44': isSvg(selected.image) }"
                     :src="selected.image"
                     :alt="selected.name"
                     @load="imageLoading = false"
@@ -207,6 +207,7 @@ import skinportIcon from "../assets/markets/skinport.png"
 import buffIcon from "../assets/markets/buff163.png"
 import csfloatIcon from "../assets/markets/csfloat.png"
 import type { CSItem, ItemDetail } from "../types"
+import { isSvg } from "../utils/isSvg"
 
 const props = withDefaults(
     defineProps<{
