@@ -1,1 +1,0 @@
-import{C as e,M as t,Q as n,g as r}from"./vue-vendor-Dw3c81-u.js";import{t as i}from"./BaseItemListView-DeqBKK1j.js";import{t as a}from"./category-DnbRMfI_.js";var o=a({file:`base_weapons`,filters:[]}),s=e({__name:`BaseWeaponsView`,setup(e){let a=o.query;return(e,o)=>(t(),r(i,{query:n(a),title:`Base weapons · Counter-Strike items`},null,8,[`query`]))}});export{s as default};
