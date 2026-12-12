@@ -1,0 +1,1 @@
+import{C as e,M as t,Q as n,g as r}from"./vue-vendor-DtjoRICC.js";import{t as i}from"./BaseItemListView-CePb2O-X.js";import{t as a}from"./HighlightsService-BV1A-Pnd.js";var o=e({__name:`HighlightsView`,setup(e){let o=a.query;return(e,a)=>(t(),r(i,{query:n(o),title:`Highlights · Counter-Strike items`,"is-video":``},null,8,[`query`]))}});export{o as default};
