@@ -1,0 +1,1 @@
+import{C as e,M as t,Q as n,g as r}from"./vue-vendor-CDu5mRYS.js";import{t as i}from"./BaseItemListView-AsotPExp.js";import{n as a}from"./StickersService-eCtA2ZWv.js";var o=e({__name:`StickersView`,setup(e){let o=a.query;return(e,a)=>(t(),r(i,{query:n(o),title:`Stickers · Counter-Strike items`},null,8,[`query`]))}});export{o as default};
