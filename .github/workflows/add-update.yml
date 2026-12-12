@@ -1,0 +1,44 @@
+name: Add game update
+
+on:
+    repository_dispatch:
+        types: [csgo-api-updated]
+    workflow_dispatch:
+
+concurrency:
+    group: ${{ github.workflow }}
+    cancel-in-progress: false
+
+jobs:
+    add-update:
+        runs-on: ubuntu-latest
+
+        permissions:
+            contents: write
+            actions: write
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+
+            - name: Get CSGO-API history
+              run: git clone --quiet --no-checkout --single-branch https://github.com/ByMykel/CSGO-API.git ../CSGO-API
+
+            - name: Add new items
+              run: node scripts/add-update.mjs
+
+            - name: Commit changes
+              id: commit
+              uses: stefanzweifel/git-auto-commit-action@v7
+              with:
+                  commit_message: "chore: add latest game update"
+                  file_pattern: public/updates
+
+            # Commits made by a workflow don't start other workflows
+            - name: Deploy
+              if: steps.commit.outputs.changes_detected == 'true'
+              run: gh workflow run deploy.yml
+              env:
+                  GH_TOKEN: ${{ github.token }}

@@ -8,7 +8,7 @@
 // commits mentioning "manifest <id>"; this compares the API files from before
 // the first of those commits with the last one and keeps the new items.
 //
-// npm run add-update                      updates newer than the register
+// npm run add-update                      new updates, and the newest one again
 // npm run add-update -- --all             rebuild from the whole history
 // npm run add-update -- --manifest <id>   (re)build one update
 // npm run add-update -- --repo <path>     CSGO-API clone (default ../CSGO-API)
@@ -135,7 +135,8 @@ if (arg("manifest")) {
     index = []
 } else {
     const newest = index[0]?.date ?? ""
-    todo = all.filter((m) => m.first.date.slice(0, 10) > newest)
+    // >= because an update can get more commits after it was registered
+    todo = all.filter((m) => m.first.date.slice(0, 10) >= newest)
 }
 console.log(`${todo.length} update(s) to check`)
 
@@ -190,10 +191,12 @@ for (const update of todo) {
     }
 
     const date = update.first.date.slice(0, 10)
+    const previous = index.find((u) => u.manifest === update.id)
     index = index.filter((u) => u.manifest !== update.id)
     if (!groups.length) continue
 
-    const notes = patchNotes(news, update.first.date)
+    const notes =
+        patchNotes(news, update.first.date) ?? previous?.notes ?? null
     fs.writeFileSync(
         new URL(`${update.id}.json`, OUT_DIR),
         JSON.stringify({ manifest: update.id, date, notes, groups })
