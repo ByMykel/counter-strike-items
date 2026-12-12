@@ -27,14 +27,15 @@
                 name
             }}</span>
             <span
-                class="shrink-0 text-mute opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-            >Watch ↗</span>
+                class="flex shrink-0 items-center gap-1 text-mute opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+            >Watch<ArrowUpRightIcon class="size-3.5" /></span>
         </span>
     </a>
 </template>
 
 <script setup lang="ts">
 import { ref } from "vue"
+import { ArrowUpRightIcon } from "@heroicons/vue/20/solid"
 import ImageSpinner from "./ImageSpinner.vue"
 
 defineProps<{

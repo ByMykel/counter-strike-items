@@ -24,7 +24,10 @@
             <ImageSpinner v-if="isLoading" />
             <img
                 class="max-h-full max-w-full object-contain transition-opacity duration-300"
-                :class="{ 'opacity-0': isLoading, 'size-44': isSvg(item.image) }"
+                :class="{
+                    'opacity-0': isLoading,
+                    'size-44': isSvg(item.image)
+                }"
                 :src="item.image"
                 :alt="item.name"
                 loading="lazy"
@@ -43,7 +46,7 @@
             class="absolute bottom-3 left-4 right-4 flex justify-between text-xs text-mute opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
             <span>{{ wearRange }}</span>
-            <span class="text-ink">View →</span>
+            <span class="flex items-center gap-1 text-ink">View<ArrowRightIcon class="size-3.5" /></span>
         </div>
     </RouterLink>
 </template>
@@ -51,6 +54,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { RouterLink } from "vue-router"
+import { ArrowRightIcon } from "@heroicons/vue/20/solid"
 import { useDebug } from "../composables/useDebug"
 import ImageSpinner from "./ImageSpinner.vue"
 import { CSItem } from "../types"

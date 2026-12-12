@@ -16,7 +16,10 @@
                 <img
                     :key="selected.id"
                     class="max-h-full max-w-full object-contain"
-                    :class="{ 'opacity-0': imageLoading, 'size-44': isSvg(selected.image) }"
+                    :class="{
+                        'opacity-0': imageLoading,
+                        'size-44': isSvg(selected.image)
+                    }"
                     :src="selected.image"
                     :alt="selected.name"
                     @load="imageLoading = false"

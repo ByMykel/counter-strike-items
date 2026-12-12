@@ -52,9 +52,9 @@
                 </h2>
                 <RouterLink
                     :to="{ path: '/skins', query: { weapon: raw.weapon?.id } }"
-                    class="text-mute hover:text-ink"
+                    class="flex items-center gap-1 text-mute hover:text-ink"
                 >
-                    See all →
+                    See all<ArrowRightIcon class="size-4" />
                 </RouterLink>
             </div>
             <div
@@ -73,6 +73,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
 import { RouterLink, useRoute } from "vue-router"
+import { ArrowRightIcon } from "@heroicons/vue/20/solid"
 import ItemDetailContent from "../components/ItemDetailContent.vue"
 import ItemCard from "../components/ItemCard.vue"
 import { useItemDetailStore } from "../stores/ItemDetail"
