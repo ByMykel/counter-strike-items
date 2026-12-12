@@ -95,6 +95,7 @@ const SECTIONS: [string, string, string][] = [
     ["music_kit-", "Music kits", "/music-kits"],
     ["collectible-", "Collectibles", "/collectibles"],
     ["pet-", "Pets", "/pets"],
+    ["tool-", "Tools", "/tools"],
     ["highlight-", "Highlights", "/highlights"]
 ]
 

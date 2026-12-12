@@ -86,6 +86,8 @@ export interface CSItem {
     first_sale_date?: string | null
     def_index?: string | number | null
     original?: { item_name?: string; image_inventory?: string } | null
+    // Tools (Chicken Feed)
+    levels?: { level: number; image: string }[]
     // Highlight / video items
     video?: string
     thumbnail?: string

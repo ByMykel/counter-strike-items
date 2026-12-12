@@ -288,6 +288,7 @@ const others = [
     { name: "Music kits", path: "/music-kits" },
     { name: "Collectibles", path: "/collectibles" },
     { name: "Pets", path: "/pets" },
+    { name: "Tools", path: "/tools" },
     { name: "Highlights", path: "/highlights" }
 ]
 

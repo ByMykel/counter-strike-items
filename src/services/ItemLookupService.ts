@@ -24,6 +24,7 @@ const FILE_BY_PREFIX: Record<string, string> = {
     music_kit: "music_kits",
     collectible: "collectibles",
     pet: "pets",
+    tool: "tools",
     highlight: "highlights",
     base_weapon: "base_weapons"
 }

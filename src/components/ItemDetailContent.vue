@@ -53,11 +53,15 @@
                     </template>
                     <template
                         v-if="
-                            !selected.market_hash_name &&
+                            !isCollection &&
+                                !selected.market_hash_name &&
                                 !selected.market_search
                         "
                     >
-                        <span class="mx-[5px] text-soft">·</span>Not marketable
+                        <span
+                            v-if="raw.rarity"
+                            class="mx-[5px] text-soft"
+                        >·</span>Not marketable
                     </template>
                 </p>
 
@@ -110,6 +114,31 @@
                                 }"
                             >{{ wear.short }}</b>
                             {{ wear.min.toFixed(2) }}
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Levels (Chicken Feed) -->
+                <div
+                    v-if="raw.levels?.length"
+                    class="mt-8"
+                >
+                    <h4 class="mb-2.5 text-[13px] font-normal text-mute">
+                        Levels
+                    </h4>
+                    <ol class="grid grid-cols-3 gap-1">
+                        <li
+                            v-for="{ level, image } in raw.levels"
+                            :key="level"
+                            class="rounded-lg bg-card px-2.5 py-2 text-xs text-mute"
+                        >
+                            Level {{ level }}
+                            <img
+                                :src="image"
+                                :alt="`${selected.name}, level ${level}`"
+                                class="mt-1 aspect-[4/3] w-full object-contain"
+                                loading="lazy"
+                            >
                         </li>
                     </ol>
                 </div>
@@ -228,6 +257,9 @@ watch(
 )
 
 const raw = computed(() => props.raw)
+
+// A group of items, not something you can own or sell
+const isCollection = computed(() => props.selected.id.startsWith("collection-"))
 
 // Same marketplaces as cratesmove
 const markets = computed(() => {
