@@ -1,0 +1,1 @@
+import{C as e,M as t,Q as n,g as r}from"./vue-vendor-CDu5mRYS.js";import{t as i}from"./BaseItemListView-CQib2oPI.js";import{t as a}from"./category-Ct5vZNrD.js";var o=a({file:`tools`,filters:[]}),s=e({__name:`ToolsView`,setup(e){let a=o.query;return(e,o)=>(t(),r(i,{query:n(a),title:`Tools · Counter-Strike items`},null,8,[`query`]))}});export{s as default};
