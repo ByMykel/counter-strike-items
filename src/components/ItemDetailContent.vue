@@ -73,16 +73,29 @@
                 />
                 <!--eslint-enable-->
 
-                <a
+                <aside
                     v-for="(note, index) of selected.specialNotes"
                     :key="`special-note-${index}`"
-                    :href="note.source"
-                    target="_blank"
-                    rel="noopener"
-                    class="mt-4 block border border-line bg-tint px-3.5 py-3 text-[13px] text-body hover:text-ink"
+                    class="mt-6 rounded-xl bg-card px-4 py-3.5"
                 >
-                    {{ note.text }}
-                </a>
+                    <h4
+                        class="flex items-center gap-1.5 text-[13px] font-medium"
+                    >
+                        <LightBulbIcon
+                            class="size-4 text-amber-500"
+                            aria-hidden="true"
+                        />
+                        Trivia
+                    </h4>
+                    <p class="mt-1.5 text-sm leading-[1.55] text-body">
+                        {{ note.text }}
+                    </p>
+                    <SourceLink
+                        v-if="note.source"
+                        :url="note.source"
+                        class="mt-2.5"
+                    />
+                </aside>
 
                 <!-- Wears this skin can have (read-only) -->
                 <div
@@ -231,9 +244,11 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
+import { LightBulbIcon } from "@heroicons/vue/20/solid"
 import ItemDetailList from "./ItemDetailList.vue"
 import ImageSpinner from "./ImageSpinner.vue"
 import DebugPanel from "./DebugPanel.vue"
+import SourceLink from "./SourceLink.vue"
 import steamIcon from "../assets/markets/steam.png"
 import skinportIcon from "../assets/markets/skinport.png"
 import buffIcon from "../assets/markets/buff163.png"
@@ -331,7 +346,8 @@ const specs = computed(() => {
     if (r.wear?.name) rows.push({ label: "Wear", value: r.wear.name })
     const variants = [
         props.selected.skin_stattrak && "StatTrak™",
-        props.selected.skin_souvenir && "Souvenir"
+        props.selected.skin_souvenir && "Souvenir",
+        props.selected.skin_genuine && "Genuine"
     ].filter(Boolean)
     if (props.selected.id.startsWith("skin-"))
         rows.push({

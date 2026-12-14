@@ -289,7 +289,8 @@ const others = [
     { name: "Collectibles", path: "/collectibles" },
     { name: "Pets", path: "/pets" },
     { name: "Tools", path: "/tools" },
-    { name: "Highlights", path: "/highlights" }
+    { name: "Highlights", path: "/highlights" },
+    { name: "Trivia", path: "/trivia" }
 ]
 
 const menuOpen = ref(false)

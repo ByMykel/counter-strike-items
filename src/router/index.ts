@@ -119,6 +119,11 @@ const router = createRouter({
             path: "/highlights",
             name: "highlights",
             component: () => import("../views/HighlightsView.vue")
+        },
+        {
+            path: "/trivia",
+            name: "trivia",
+            component: () => import("../views/TriviaView.vue")
         }
     ]
 })

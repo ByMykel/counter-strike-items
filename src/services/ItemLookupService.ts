@@ -5,8 +5,8 @@ import { CSItem, ItemDetail } from "../types"
  * Detail lookup without all.json: an item id's prefix says which (much
  * smaller) API file it lives in, e.g. "crate-4017" → crates.json.
  *
- * Skins come from the grouped skins.json. Wear / StatTrak / Souvenir
- * variants are addressed as "<skin id>_<wear index>[_st|_so]" (the same
+ * Skins come from the grouped skins.json. Wear / StatTrak / Souvenir / Genuine
+ * variants are addressed as "<skin id>_<wear index>[_st|_so|_ge]" (the same
  * ids skins_not_grouped.json uses) and are derived here instead of loaded.
  */
 
@@ -88,19 +88,25 @@ export async function lookupItem(id: string): Promise<ItemLookup | null> {
     }
 }
 
+const VARIANT_LABELS = {
+    st: "StatTrak™",
+    so: "Souvenir",
+    ge: "Genuine"
+} as const
+
 function lookupSkin(id: string, index: Map<string, CSItem>): ItemLookup | null {
     let skin = index.get(id)
     let wearIndex: number | null = null
-    let type: "" | "st" | "so" = ""
+    let type: "" | keyof typeof VARIANT_LABELS = ""
 
     if (!skin) {
         // Variant id from an old link, e.g. "skin-xxx_2_st"
-        const match = id.match(/^(.*?)(?:_(\d+))?(?:_(st|so))?$/)
+        const match = id.match(/^(.*?)(?:_(\d+))?(?:_(st|so|ge))?$/)
         if (!match) return null
         skin = index.get(match[1])
         if (!skin) return null
         wearIndex = match[2] != null ? Number(match[2]) : null
-        type = (match[3] as "st" | "so" | undefined) ?? ""
+        type = (match[3] as keyof typeof VARIANT_LABELS | undefined) ?? ""
     }
 
     const wear = wearIndex != null ? skin.wears?.[wearIndex] : undefined
@@ -109,8 +115,7 @@ function lookupSkin(id: string, index: Map<string, CSItem>): ItemLookup | null {
     // "★ StatTrak™ Karambit | Fade (Factory New)"
     const star = skin.name.startsWith("★ ")
     const baseName = star ? skin.name.slice(2) : skin.name
-    const label =
-        type === "st" ? "StatTrak™ " : type === "so" ? "Souvenir " : ""
+    const label = type ? `${VARIANT_LABELS[type]} ` : ""
     const name = `${star ? "★ " : ""}${label}${baseName}${wear ? ` (${wear.name})` : ""}`
 
     const variantId =
@@ -122,7 +127,8 @@ function lookupSkin(id: string, index: Map<string, CSItem>): ItemLookup | null {
         ...skin,
         wear,
         stattrak: type === "st",
-        souvenir: type === "so"
+        souvenir: type === "so",
+        genuine: type === "ge"
     }
 
     return {
@@ -132,10 +138,12 @@ function lookupSkin(id: string, index: Map<string, CSItem>): ItemLookup | null {
             id: variantId,
             name,
             // A skin as a whole has no single listing; search by its name.
-            market_hash_name: wear || !skin.wears?.length ? name : "",
-            market_search: skin.name,
+            market_hash_name:
+                type !== "ge" && (wear || !skin.wears?.length) ? name : "",
+            market_search: type === "ge" ? "" : skin.name,
             skin_stattrak: !!skin.stattrak,
             skin_souvenir: !!skin.souvenir,
+            skin_genuine: !!skin.genuine,
             wears: skin.wears ?? []
         }
     }
@@ -159,6 +167,7 @@ function toDetail(item: CSItem, extra: Partial<ItemDetail>): ItemDetail {
         image: item.image ?? "",
         skin_stattrak: false,
         skin_souvenir: false,
+        skin_genuine: false,
         market_hash_name: item.market_hash_name ?? "",
         variants: [],
         related_collectibles: [],

@@ -116,6 +116,7 @@ export interface ItemDetail {
     wears?: Ref[]
     skin_stattrak?: boolean
     skin_souvenir?: boolean
+    skin_genuine?: boolean
     image: string
     market_hash_name: string
     // Name to search marketplaces with when there is no exact listing name
