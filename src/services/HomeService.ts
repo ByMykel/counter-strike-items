@@ -1,15 +1,17 @@
 import { filterItems, shuffleArrayWithSeed } from "../utils/index"
 import { getOrBuild } from "../utils/processedCache"
 import { fetchApiFile } from "./api"
+import { YES_NO } from "./category"
 import type { CSItem, Filter, ListQuery, ListResult } from "../types"
 
-// Search page: every item (all.json), with an image-domain filter for debug.
+// Search page: every item (all.json), with image-domain and marketable filters for debug.
 async function build() {
     const all = await fetchApiFile<Record<string, CSItem>>("all")
 
     const items = Object.values(all).map((item): CSItem => ({
         ...item,
-        image_domain: imageDomain(item.image)
+        image_domain: imageDomain(item.image),
+        marketable: Boolean(item.market_hash_name)
     }))
     const domains = [
         ...new Set(items.map((item) => String(item.image_domain)))
@@ -20,6 +22,12 @@ async function build() {
             name: "Image domain",
             type: "multi-select",
             options: domains.map((domain) => ({ id: domain, name: domain }))
+        },
+        {
+            prop: "marketable",
+            name: "Marketable",
+            type: "multi-select",
+            options: YES_NO
         }
     ]
     return { items, filters }

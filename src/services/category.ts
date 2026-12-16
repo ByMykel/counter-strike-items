@@ -20,7 +20,7 @@ export type FilterSpec = { prop: string; name: string } & (
     | { options: FilterOption[]; from?: never; extra?: never }
 )
 
-const YES_NO: FilterOption[] = [
+export const YES_NO: FilterOption[] = [
     { id: "true", name: "Yes" },
     { id: "false", name: "No" }
 ]

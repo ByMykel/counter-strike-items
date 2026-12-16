@@ -26,11 +26,13 @@ const { isDebugMode } = useDebug()
 
 const query = HomeService.query
 
-// Filter out CDN filter when not in debug mode
+const DEBUG_FILTERS = ["image_domain", "marketable"]
+
+// Filter out debug filters when not in debug mode
 function filterTransform(filters: Filter[]): Filter[] {
     if (isDebugMode.value) {
         return filters
     }
-    return filters.filter((filter) => filter.prop !== "image_domain")
+    return filters.filter((filter) => !DEBUG_FILTERS.includes(filter.prop))
 }
 </script>
