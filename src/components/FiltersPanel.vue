@@ -24,7 +24,8 @@
                 aria-label="Filters"
             >
                 <div
-                    class="flex h-14 shrink-0 items-center justify-between px-5"
+                    class="flex h-14 shrink-0 items-center justify-between border-b px-5 transition-colors duration-200"
+                    :class="scrolled ? 'border-line' : 'border-transparent'"
                 >
                     <span class="text-[15px] font-medium">Filters</span>
                     <div class="flex items-center gap-1">
@@ -49,11 +50,12 @@
 
                 <div
                     class="flex-1 overflow-y-auto overscroll-contain px-5 pb-10 [scrollbar-width:thin]"
+                    @scroll="onScroll"
                 >
                     <div
                         v-for="filter in filters"
                         :key="filter.prop"
-                        class="border-t border-line"
+                        class="border-t border-line first:border-t-0"
                     >
                         <button
                             type="button"
@@ -112,10 +114,18 @@ defineEmits(["close", "set-filters", "remove-filters"])
 
 const show = ref<{ [prop: string]: boolean }>({})
 
+const scrolled = ref(false)
+function onScroll(e: Event) {
+    scrolled.value = (e.target as HTMLElement).scrollTop > 4
+}
+
 // Only the panel scrolls while it is open.
 watch(
     () => props.open,
-    (open) => document.body.classList.toggle("overflow-hidden", open)
+    (open) => {
+        document.body.classList.toggle("overflow-hidden", open)
+        if (open) scrolled.value = false
+    }
 )
 onUnmounted(() => document.body.classList.remove("overflow-hidden"))
 </script>
