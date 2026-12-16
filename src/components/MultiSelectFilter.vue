@@ -54,18 +54,19 @@ const emit = defineEmits(["update:values"])
 
 const search = ref("")
 const count = ref(STEP)
-watch(search, () => (count.value = STEP))
+const pinned = ref(new Set(props.values))
+watch(search, () => {
+    count.value = STEP
+    pinned.value = new Set(props.values)
+})
 
-// Selected options first, then the rest, narrowed by the search box.
 const filteredOptions = computed(() => {
     const q = search.value.toLocaleLowerCase()
     const matches = props.options.filter((option) =>
         option.name.toLocaleLowerCase().includes(q)
     )
-    return [
-        ...matches.filter((o) => isSelected(String(o.id))),
-        ...matches.filter((o) => !isSelected(String(o.id)))
-    ]
+    const isPinned = (o: FilterOption) => pinned.value.has(String(o.id))
+    return [...matches.filter(isPinned), ...matches.filter((o) => !isPinned(o))]
 })
 
 const shown = computed(() => filteredOptions.value.slice(0, count.value))
