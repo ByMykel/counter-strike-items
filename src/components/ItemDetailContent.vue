@@ -9,7 +9,7 @@
         >
             <!-- Image -->
             <div
-                class="relative grid aspect-[4/3] place-items-center rounded-xl bg-card p-[8%]"
+                class="relative grid aspect-4/3 place-items-center rounded-xl bg-card p-[8%]"
                 :class="{ 'lg:sticky lg:top-[73px]': layout === 'page' }"
             >
                 <ImageSpinner v-if="imageLoading" />
@@ -112,7 +112,7 @@
                         <li
                             v-for="wear in WEARS"
                             :key="wear.name"
-                            class="rounded-lg px-2.5 py-2 text-xs"
+                            class="rounded-lg px-2.5 py-2 text-xs leading-4"
                             :class="
                                 availableWears.has(wear.name)
                                     ? 'bg-card text-mute'
@@ -149,7 +149,7 @@
                             <img
                                 :src="image"
                                 :alt="`${selected.name}, level ${level}`"
-                                class="mt-1 aspect-[4/3] w-full object-contain"
+                                class="mt-1 aspect-4/3 w-full object-contain"
                                 loading="lazy"
                             >
                         </li>

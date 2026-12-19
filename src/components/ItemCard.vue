@@ -1,7 +1,7 @@
 <template>
     <RouterLink
         :to="{ name: 'item', params: { id: item.id } }"
-        class="group relative flex flex-col overflow-hidden rounded-xl bg-card px-4 pt-4 aspect-[1/1.02] transition-colors duration-200 hover:bg-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+        class="group relative flex flex-col overflow-hidden rounded-xl bg-card px-4 pt-4 aspect-[1/1.02] transition-colors duration-200 hover:bg-card-hover focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ink"
     >
         <h3 class="truncate text-[13px] font-medium">
             {{ item.name }}

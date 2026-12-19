@@ -7,7 +7,7 @@
             </div>
             <slot name="heading">
                 <h1
-                    class="text-[clamp(22px,2.3vw,32px)] font-normal leading-tight tracking-[-0.025em]"
+                    class="text-[clamp(22px,2.3vw,32px)] font-normal leading-tight tracking-tight"
                 >
                     {{ heading }}
                 </h1>
@@ -21,7 +21,7 @@
             <div class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
                 <span
                     v-if="loading"
-                    class="inline-block h-3 w-20 animate-pulse rounded bg-card"
+                    class="inline-block h-3 w-20 animate-pulse rounded-sm bg-card"
                 />
                 <span v-else>{{ itemsCount.toLocaleString("en-US") }}
                     {{ itemsCount === 1 ? "item" : "items" }}</span>

@@ -2,7 +2,7 @@
     <div>
         <section class="px-4 pb-10 pt-14 sm:px-7">
             <h1
-                class="text-[clamp(22px,2.3vw,32px)] font-normal leading-tight tracking-[-0.025em]"
+                class="text-[clamp(22px,2.3vw,32px)] font-normal leading-tight tracking-tight"
             >
                 Trivia
             </h1>

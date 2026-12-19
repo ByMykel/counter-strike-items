@@ -1,8 +1,40 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@plugin "@tailwindcss/forms";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --container-frame: 1320px;
+
+    --font-sans:
+        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    --color-page: rgb(var(--page));
+    --color-ink: rgb(var(--ink));
+    --color-body: rgb(var(--body));
+    --color-dim: rgb(var(--dim));
+    --color-mute: rgb(var(--mute));
+    --color-soft: rgb(var(--soft));
+    --color-line: rgb(var(--line));
+
+    --color-card: rgb(var(--card));
+    --color-card-hover: rgb(var(--card-hover));
+
+    --color-press: rgb(var(--press));
+    --color-tint: rgb(var(--tint));
+    --color-scrim: rgb(var(--scrim));
+}
 
 @layer base {
+    /* Tailwind 4 dropped the pointer cursor on buttons */
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+
     :root {
         color-scheme: light;
         --page: 255 255 255;

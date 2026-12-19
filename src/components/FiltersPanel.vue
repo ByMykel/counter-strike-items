@@ -20,7 +20,7 @@
         >
             <aside
                 v-if="open"
-                class="fixed inset-y-0 right-0 z-[31] flex w-full max-w-[420px] flex-col bg-page shadow-[-1px_0_0_rgb(var(--line))]"
+                class="fixed inset-y-0 right-0 z-31 flex w-full max-w-[420px] flex-col bg-page shadow-[-1px_0_0_rgb(var(--line))]"
                 aria-label="Filters"
             >
                 <div
@@ -49,7 +49,7 @@
                 </div>
 
                 <div
-                    class="flex-1 overflow-y-auto overscroll-contain px-5 pb-10 [scrollbar-width:thin]"
+                    class="flex-1 overflow-y-auto overscroll-contain px-5 pb-10 scrollbar-thin"
                     @scroll="onScroll"
                 >
                     <div

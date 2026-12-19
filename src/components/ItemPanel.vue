@@ -23,12 +23,12 @@
             <aside
                 v-if="open"
                 ref="scroller"
-                class="fixed inset-y-0 right-0 z-[31] w-full max-w-[560px] overflow-y-auto bg-page shadow-[-1px_0_0_rgb(var(--line))]"
+                class="fixed inset-y-0 right-0 z-31 w-full max-w-[560px] overflow-y-auto bg-page shadow-[-1px_0_0_rgb(var(--line))]"
                 aria-label="Item details"
                 @scroll="onScroll"
             >
                 <div
-                    class="sticky top-0 z-[2] flex h-14 items-center justify-between gap-4 border-b bg-page/90 px-5 backdrop-blur-md transition-colors duration-200"
+                    class="sticky top-0 z-2 flex h-14 items-center justify-between gap-4 border-b bg-page/90 px-5 backdrop-blur-md transition-colors duration-200"
                     :class="scrolled ? 'border-line' : 'border-transparent'"
                 >
                     <span
@@ -56,7 +56,7 @@
                     />
                     <div
                         v-else-if="store.loading"
-                        class="aspect-[4/3] animate-pulse rounded-xl bg-card"
+                        class="aspect-4/3 animate-pulse rounded-xl bg-card"
                     />
                     <p
                         v-else

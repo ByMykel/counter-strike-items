@@ -6,7 +6,7 @@
     >
         <template #heading="{ view }">
             <div
-                class="flex flex-wrap gap-x-[18px] gap-y-0.5 text-[clamp(22px,2.3vw,32px)] leading-[1.25] tracking-[-0.025em]"
+                class="flex flex-wrap gap-x-[18px] gap-y-0.5 text-[clamp(22px,2.3vw,32px)] leading-tight tracking-tight"
             >
                 <button
                     v-for="cat in categories"
@@ -27,7 +27,7 @@
                 >
                     {{ cat.name
                     }}<sup
-                        class="relative -top-[0.2em] ml-[3px] align-super text-[11px] tracking-normal text-mute"
+                        class="relative top-[-0.2em] ml-[3px] align-super text-[11px] tracking-normal text-mute"
                     >{{ cat.count }}</sup>
                 </button>
             </div>
@@ -60,7 +60,7 @@
                 >
                     {{ weapon.name
                     }}<sup
-                        class="relative -top-[0.2em] ml-[3px] align-super text-[10px] text-mute"
+                        class="relative top-[-0.2em] ml-[3px] align-super text-[10px] text-mute"
                     >{{ weapon.count }}</sup>
                 </button>
             </div>

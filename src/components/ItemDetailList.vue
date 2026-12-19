@@ -22,7 +22,7 @@
                         : 'bg-card hover:bg-card-hover'
                 "
             >
-                <span class="relative grid aspect-[4/3] place-items-center">
+                <span class="relative grid aspect-4/3 place-items-center">
                     <ImageSpinner
                         v-if="!loaded.has(item.id)"
                         small

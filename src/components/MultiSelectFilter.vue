@@ -14,7 +14,7 @@
         >
             <input
                 type="checkbox"
-                class="size-4 rounded border-soft text-ink focus:ring-ink focus:ring-offset-0"
+                class="size-4 rounded-sm border-soft text-ink focus:ring-ink focus:ring-offset-0"
                 :value="String(option.id)"
                 :checked="isSelected(String(option.id))"
                 @change="toggleOption(String(option.id))"

@@ -33,7 +33,7 @@
                 v-else-if="store.loading"
                 class="grid gap-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]"
             >
-                <div class="aspect-[4/3] animate-pulse rounded-xl bg-card" />
+                <div class="aspect-4/3 animate-pulse rounded-xl bg-card" />
             </div>
             <p
                 v-else

@@ -6,7 +6,7 @@
             </div>
             <span
                 v-if="!summary && !failed"
-                class="inline-block h-10 w-80 animate-pulse rounded bg-card"
+                class="inline-block h-10 w-80 animate-pulse rounded-sm bg-card"
             />
             <h1
                 v-else-if="summary"
@@ -14,7 +14,7 @@
             >
                 {{ formatDate(summary.date)
                 }}<sup
-                    class="relative -top-[0.2em] ml-[3px] align-super text-[11px] tracking-normal text-mute"
+                    class="relative top-[-0.2em] ml-[3px] align-super text-[11px] tracking-normal text-mute"
                 >{{ total(summary) }}</sup>
             </h1>
             <p
@@ -93,7 +93,7 @@
             >
                 {{ group.label
                 }}<sup
-                    class="relative -top-[0.2em] ml-[3px] align-super text-[11px] font-normal tracking-normal text-mute"
+                    class="relative top-[-0.2em] ml-[3px] align-super text-[11px] font-normal tracking-normal text-mute"
                 >{{ group.items.length }}</sup>
             </h2>
             <div

@@ -12,7 +12,7 @@
                 <button
                     ref="browseButton"
                     type="button"
-                    class="inline-flex h-full items-center gap-1 outline-none transition-colors hover:text-ink focus-visible:text-ink focus-visible:underline focus-visible:underline-offset-4"
+                    class="inline-flex h-full items-center gap-1 outline-hidden transition-colors hover:text-ink focus-visible:text-ink focus-visible:underline focus-visible:underline-offset-4"
                     :class="menuOpen ? 'text-ink' : 'text-mute'"
                     :aria-expanded="menuOpen"
                     aria-haspopup="true"
@@ -29,7 +29,7 @@
                     :key="link.path"
                     :to="link.path"
                     class="hidden h-full items-center whitespace-nowrap text-mute transition-colors hover:text-ink sm:inline-flex"
-                    active-class="!text-ink"
+                    active-class="text-ink!"
                 >
                     {{ link.name }}
                 </RouterLink>
@@ -39,7 +39,7 @@
                 <RouterLink
                     to="/search"
                     class="grid place-items-center text-mute hover:text-ink"
-                    active-class="!text-ink"
+                    active-class="text-ink!"
                     aria-label="Search"
                 >
                     <MagnifyingGlassIcon class="size-[18px]" />

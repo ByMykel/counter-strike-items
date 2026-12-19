@@ -24,8 +24,6 @@ updates:
         patterns:
           - "tailwindcss"
           - "@tailwindcss/*"
-          - "postcss"
-          - "autoprefixer"
       vite:
         patterns:
           - "vite"

@@ -1,6 +1,6 @@
 <template>
     <div
-        class="flex flex-wrap gap-x-[18px] gap-y-0.5 text-[clamp(22px,2.3vw,32px)] leading-[1.25] tracking-[-0.025em]"
+        class="flex flex-wrap gap-x-[18px] gap-y-0.5 text-[clamp(22px,2.3vw,32px)] leading-tight tracking-tight"
     >
         <button
             v-for="tab in tabs"
@@ -12,7 +12,7 @@
         >
             {{ tab.name
             }}<sup
-                class="relative -top-[0.2em] ml-[3px] align-super text-[11px] tracking-normal text-mute"
+                class="relative top-[-0.2em] ml-[3px] align-super text-[11px] tracking-normal text-mute"
             >{{ tab.count }}</sup>
         </button>
     </div>
