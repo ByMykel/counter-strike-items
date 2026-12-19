@@ -9,6 +9,64 @@
             "
         >
             <nav class="flex h-full items-center gap-6">
+                <div class="relative flex h-full shrink-0 items-center">
+                    <button
+                        ref="siteButton"
+                        type="button"
+                        class="-ml-1 inline-flex h-full items-center gap-1 px-1 outline-hidden"
+                        :aria-expanded="siteMenuOpen"
+                        aria-haspopup="true"
+                        aria-label="Switch site"
+                        @click.stop="siteMenuOpen = !siteMenuOpen"
+                    >
+                        <img
+                            :src="currentSite.icon"
+                            alt=""
+                            class="size-7"
+                        >
+                        <ChevronUpDownIcon class="size-3.5 text-mute" />
+                    </button>
+                    <Transition
+                        enter-active-class="transition duration-150"
+                        leave-active-class="transition duration-150"
+                        enter-from-class="-translate-y-1 opacity-0"
+                        leave-to-class="-translate-y-1 opacity-0"
+                    >
+                        <div
+                            v-if="siteMenuOpen"
+                            ref="siteMenu"
+                            class="absolute left-0 top-14 w-72 border border-line bg-page p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.5)]"
+                        >
+                            <a
+                                v-for="site in sites"
+                                :key="site.name"
+                                :href="site.url"
+                                class="flex items-center gap-3 px-3 py-2.5 hover:bg-card"
+                                :aria-current="
+                                    site.current ? 'page' : undefined
+                                "
+                            >
+                                <img
+                                    :src="site.icon"
+                                    alt=""
+                                    class="size-7"
+                                >
+                                <span class="flex-1">
+                                    <span
+                                        class="block text-sm font-medium text-ink"
+                                    >{{ site.name }}</span>
+                                    <span class="block text-[13px] text-mute">{{
+                                        site.game
+                                    }}</span>
+                                </span>
+                                <CheckIcon
+                                    v-if="site.current"
+                                    class="size-4 text-ink"
+                                />
+                            </a>
+                        </div>
+                    </Transition>
+                </div>
                 <button
                     ref="browseButton"
                     type="button"
@@ -192,7 +250,9 @@ import {
     useToggle
 } from "@vueuse/core"
 import {
+    CheckIcon,
     ChevronDownIcon,
+    ChevronUpDownIcon,
     MagnifyingGlassIcon,
     MoonIcon,
     SunIcon
@@ -302,6 +362,31 @@ const menu = ref<HTMLElement | null>(null)
 const browseButton = ref<HTMLElement | null>(null)
 onClickOutside(menu, () => (menuOpen.value = false), { ignore: [browseButton] })
 onKeyStroke("Escape", () => (menuOpen.value = false))
+
+const sites = [
+    {
+        name: "Counter-Strike Items",
+        game: "Counter-Strike 2",
+        url: "https://bymykel.com/counter-strike-items/",
+        icon: `${import.meta.env.BASE_URL}favicon.svg`,
+        current: true
+    },
+    {
+        name: "Team Fortress Items",
+        game: "Team Fortress 2",
+        url: "https://bymykel.com/team-fortress-items/",
+        icon: "https://bymykel.com/team-fortress-items/favicon.svg",
+        current: false
+    }
+]
+const currentSite = sites.find((site) => site.current) ?? sites[0]
+const siteMenuOpen = ref(false)
+const siteMenu = ref<HTMLElement | null>(null)
+const siteButton = ref<HTMLElement | null>(null)
+onClickOutside(siteMenu, () => (siteMenuOpen.value = false), {
+    ignore: [siteButton]
+})
+onKeyStroke("Escape", () => (siteMenuOpen.value = false))
 
 const route = useRoute()
 watch(
