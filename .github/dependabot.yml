@@ -31,7 +31,6 @@ updates:
       type-definitions:
         patterns:
           - "@types/*"
-      headless-ui:
+      heroicons:
         patterns:
-          - "@headlessui/*"
           - "@heroicons/*"
