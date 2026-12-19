@@ -15,12 +15,7 @@
             </p>
         </section>
 
-        <div
-            v-if="!stories && !failed"
-            class="grid grid-cols-2 gap-2 border-t border-line p-2 md:grid-cols-3 xl:grid-cols-4"
-        >
-            <ItemsSkeleton :number-items="8" />
-        </div>
+        <StorySkeleton v-if="!stories && !failed" />
 
         <section
             v-for="story in stories ?? []"
@@ -53,7 +48,7 @@
 <script setup lang="ts">
 import { ref, shallowRef } from "vue"
 import ItemCard from "../components/ItemCard.vue"
-import ItemsSkeleton from "../components/ItemsSkeleton.vue"
+import StorySkeleton from "../components/StorySkeleton.vue"
 import SourceLink from "../components/SourceLink.vue"
 import { getTrivia, type TriviaStory } from "../services/TriviaService"
 import { useTitle } from "../composables/useTitle"
