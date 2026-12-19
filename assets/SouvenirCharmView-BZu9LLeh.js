@@ -1,0 +1,1 @@
+import{C as e,M as t,Q as n,g as r}from"./vue-vendor-DIpJZfCP.js";import{t as i}from"./BaseItemListView-zolD4mcQ.js";import{t as a}from"./HighlightsService-B95HXiAi.js";var o=e({__name:`SouvenirCharmView`,setup(e){let o=a.query;return(e,a)=>(t(),r(i,{query:n(o),title:`Souvenir charms · Counter-Strike items`},null,8,[`query`]))}});export{o as default};
