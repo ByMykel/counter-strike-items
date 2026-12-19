@@ -17,9 +17,9 @@
     "@heroicons/vue": "^2.2.0",
     "@vueuse/core": "^15.0.0",
     "fuse.js": "^7.5.0",
-    "pinia": "^4.1.0",
+    "pinia": "^4.1.1",
     "vue": "^3.5.47",
-    "vue-router": "^5.7.1"
+    "vue-router": "^5.7.2"
   },
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.11",
