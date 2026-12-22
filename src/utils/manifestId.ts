@@ -1,7 +1,8 @@
 // Standalone so apiCache can read the version without importing manifestGuard.
-const STORAGE_KEY = "csgo-manifest-id"
+let manifestId = ""
 
-let manifestId = localStorage.getItem(STORAGE_KEY) ?? ""
+// Older versions of the site saved it in the browser
+localStorage.removeItem("csgo-manifest-id")
 
 export function getManifestId(): string {
     return manifestId
@@ -9,5 +10,4 @@ export function getManifestId(): string {
 
 export function setManifestId(value: string) {
     manifestId = value
-    localStorage.setItem(STORAGE_KEY, value)
 }

@@ -7,6 +7,7 @@
              was opened from underneath. -->
         <RouterView :route="background ?? undefined" />
     </div>
+    <SiteFooter />
     <ItemPanel
         :open="!!background && route.name === 'item'"
         @close="closePanel"
@@ -48,6 +49,7 @@ import {
 } from "vue-router"
 import TopBar from "./components/TopBar.vue"
 import ItemPanel from "./components/ItemPanel.vue"
+import SiteFooter from "./components/SiteFooter.vue"
 import { useDebug } from "./composables/useDebug"
 
 const route = useRoute()
