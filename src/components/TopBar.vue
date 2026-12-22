@@ -377,6 +377,13 @@ const sites = [
         url: "https://bymykel.com/team-fortress-items/",
         icon: "https://bymykel.com/team-fortress-items/favicon.svg",
         current: false
+    },
+    {
+        name: "Dota Items",
+        game: "Dota 2",
+        url: "https://bymykel.com/dota-items/",
+        icon: "https://bymykel.com/dota-items/favicon.svg",
+        current: false
     }
 ]
 const currentSite = sites.find((site) => site.current) ?? sites[0]
