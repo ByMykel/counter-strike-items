@@ -32,7 +32,7 @@
     "globals": "^17.15.1",
     "prettier": "3.10.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vue-eslint-parser": "^10.5.1",
     "vue-tsc": "^3.4.4"
