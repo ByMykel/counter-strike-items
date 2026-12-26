@@ -26,14 +26,14 @@
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/vite": "^4.3.5",
     "@typescript-eslint/parser": "^8.77.0",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.14.0",
     "globals": "^17.15.1",
     "prettier": "3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vue-eslint-parser": "^10.5.1",
     "vue-tsc": "^3.4.4"
   }
